@@ -3,47 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>(function(d){d.classList.add('js');try{if(location.search.indexOf('intro')<0&&(sessionStorage.getItem('xm-intro')||matchMedia('(prefers-reduced-motion:reduce)').matches))d.classList.add('no-intro')}catch(e){}})(document.documentElement)</script>
+<script>document.documentElement.classList.add('js')</script>
 <title>Xiomy | Web Designer</title>
-<meta name="description" content="Diseño webs estratégicas con personalidad. Animación, interacción y diseño web. Explorando lugares, descubriendo marcas y creando experiencias digitales.">
+<meta name="description" content="Diseñadora web freelance para negocios latinos en Europa. Webs animadas, rápidas y listas para aparecer en Google.">
 <!-- Vista previa: quitar la línea siguiente cuando la web tenga su dominio y quieras que Google la indexe -->
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/img/hero-riga.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<section id="collage" aria-label="Collage de fotos de Xiomy en Europa">
- <div id="dim" class="board">
-  <figure class="f a"><img src="assets/img/riga-1.jpg" width="746" height="1000" alt="Xiomy caminando por la plaza del Ayuntamiento de Riga"><figcaption class="tag">Riga</figcaption></figure>
-  <figure class="f b"><img src="assets/img/riga-2.jpg" width="750" height="1000" alt="Xiomy frente a la Casa de los Cabezas Negras, en Riga"><figcaption class="tag">Riga, atardecer</figcaption></figure>
-  <figure class="f c"><img src="assets/img/retrato.jpg" width="533" height="800" alt="Retrato de Xiomy"><figcaption class="tag">Tu foto 3</figcaption></figure>
-  <figure class="f d"><img src="assets/img/riga-fachada.jpg" width="774" height="580" alt="Detalle de la fachada de la Casa de los Cabezas Negras"><figcaption class="tag">Casa de los Cabezas Negras</figcaption></figure>
- </div>
- <div id="lit" class="board" aria-hidden="true"></div>
- <div id="lens"></div><div id="dot"></div>
- <img id="mini" src="assets/logo/xm-hueso.svg" alt="" width="54">
- <a id="skip" href="#hero">Entrar</a>
- <p id="hint">Mueve el punto para descubrir</p>
- <a id="desliza" href="#hero"><span>Desliza</span><i></i></a>
- <div id="intro" aria-hidden="true">
-  <svg viewBox="456 353 330 194"><path id="introPath" pathLength="1" d="M507 375L545 430L478 524L510 524L561 452L600 506L639 452L690 524L722 524L639 407L600 461L577 428L615 375L583 375L561 406L539 375Z"/><circle id="introDot" cx="750" cy="512" r="12"/></svg>
- </div>
-</section>
 
+<!-- HERO: el texto y la foto están en el HTML desde el primer instante.
+     La animación (logo, mira, capturas) es una capa encima, nunca una puerta. -->
 <header id="hero">
+ <figure class="photo">
+  <img src="assets/img/hero-riga.jpg" width="750" height="1000" fetchpriority="high" alt="Xiomy sonriendo en la plaza del Ayuntamiento de Riga, frente a la Casa de los Cabezas Negras">
+ </figure>
+
  <nav aria-label="Principal">
-  <a class="brand" href="#hero"><svg viewBox="456 353 330 194" width="56" aria-hidden="true"><path d="M507 375L545 430L478 524L510 524L561 452L600 506L639 452L690 524L722 524L639 407L600 461L577 428L615 375L583 375L561 406L539 375Z" fill="#F1EADF"/><circle class="dotl" cx="750" cy="512" r="12"/></svg><span>Xiomy | Web Designer</span></a>
-  <div class="links"><a href="#trabajos">Trabajos</a><a href="#ruta">Ruta</a><a class="btn" href="#ruta">Quiero mi web</a></div>
+  <a class="brand" href="#hero"><svg viewBox="456 353 330 194" width="56" aria-hidden="true"><path class="xm" pathLength="1" d="M507 375L545 430L478 524L510 524L561 452L600 506L639 452L690 524L722 524L639 407L600 461L577 428L615 375L583 375L561 406L539 375Z"/><circle class="dotl" cx="750" cy="512" r="12"/></svg><span>Xiomy | Web Designer</span></a>
+  <div class="links"><a href="#trabajos">Trabajos</a><a href="#ruta">Ruta</a><a class="btn" href="https://wa.me/TUNUMERO?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a></div>
  </nav>
- <div class="hero">
-  <h1>Diseño webs estratégicas con personalidad.</h1>
-  <p class="sub">Animación · Interacción · Diseño web</p>
-  <p class="bio">Explorando lugares, descubriendo marcas y creando experiencias digitales.</p>
-  <a class="btn" href="#trabajos">Ver mis webs</a>
+
+ <div class="hero-copy">
+  <h1>Diseñadora web freelance para negocios latinos en Europa</h1>
+  <p class="sub">Webs animadas, rápidas y listas para aparecer en Google. Explorando lugares, descubriendo marcas y creando experiencias digitales.</p>
+  <div class="cta">
+   <!-- TODO: cambia TUNUMERO por tu WhatsApp con prefijo, sin + ni espacios (ej. 37060000000). Está también en el menú. -->
+   <a class="btn" href="https://wa.me/TUNUMERO?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a>
+   <a class="btn ghost" href="#trabajos">Ver mis webs</a>
+  </div>
  </div>
+
+ <!-- Etiquetas de negocios. Cada una enlaza a su proyecto en Trabajos (el orden = orden de las pestañas).
+      data-url = dirección que se ve en la ventanita · data-src = vídeo (opcional) de assets/video/ -->
+ <ul class="targets" aria-label="Negocios con web diseñada por Xiomy">
+  <li><a class="target t0" href="#trabajos" data-n="La Pepa" data-k="Club gastronómico" data-url="la-pepa.vercel.app"><i></i>La Pepa · Vilnius</a></li>
+  <li><a class="target t1" href="#trabajos" data-n="Peruvian Terminal" data-k="Restaurante peruano" data-url="Peruvian Terminal"><i></i>Peruvian Terminal · Tallin</a></li>
+  <li><a class="target t2" href="#trabajos" data-n="Vinería de Chile" data-k="Wine bar y tienda" data-url="vineriachile.com"><i></i>Vinería de Chile · Vilnius</a></li>
+ </ul>
+
+ <!-- Capa animada (decorativa) -->
+ <div id="br" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+ <div id="tag" aria-hidden="true">Capturado</div>
+ <div id="flash" aria-hidden="true"></div>
+ <div id="ret" aria-hidden="true">
+  <svg viewBox="0 0 80 80"><g class="ring"><circle cx="40" cy="40" r="17"/></g><g class="cross"><path d="M40 10V28M40 52V70M10 40H28M52 40H70"/></g><circle class="pt" cx="40" cy="40" r="2.4"/></svg>
+ </div>
+ <div id="win" aria-hidden="true">
+  <div class="inner">
+   <div class="bar"><i></i><i></i><i></i><span class="url"></span><span class="rec">REC</span></div>
+   <div class="scr">
+    <div class="page"><small class="k"></small><b class="nm"></b><span class="ln" style="width:86%"></span><span class="ln" style="width:64%"></span><span class="img"></span><span class="ln" style="width:78%"></span><span class="ln" style="width:52%"></span><span class="img b"></span></div>
+    <video muted loop playsinline preload="none"></video>
+   </div>
+  </div>
+ </div>
+ <p id="count" aria-hidden="true">Negocios capturados: <b id="cn">00</b></p>
 </header>
 
 <section id="trabajos" aria-labelledby="t-h">
@@ -59,8 +79,8 @@
   <!-- Cada botón = un proyecto. Para poner el vídeo: añade data-src="assets/video/la-pepa.mp4" -->
   <div class="tabs" role="group" aria-label="Proyectos">
    <button type="button" aria-pressed="true" data-n="La Pepa" data-t="Club gastronómico privado en Vilnius. Scrollytelling y animaciones al hacer scroll.">La Pepa</button>
-   <button type="button" aria-pressed="false" data-n="Proyecto 2" data-t="Descripción corta: qué hiciste y qué animación lleva.">Proyecto 2</button>
-   <button type="button" aria-pressed="false" data-n="Proyecto 3" data-t="Descripción corta: qué hiciste y qué animación lleva.">Proyecto 3</button>
+   <button type="button" aria-pressed="false" data-n="Peruvian Terminal" data-t="Restaurante peruano en Ülemiste, Tallin. Descripción corta: qué hiciste y qué animación lleva.">Peruvian Terminal</button>
+   <button type="button" aria-pressed="false" data-n="Vinería de Chile" data-t="Wine bar y tienda de vinos chilenos en el casco antiguo de Vilna. Descripción corta: qué hiciste y qué animación lleva.">Vinería de Chile</button>
   </div>
   <p id="cap">Club gastronómico privado en Vilnius. Scrollytelling y animaciones al hacer scroll.</p>
  </div>
