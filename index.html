@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(d){d.classList.add('js');try{if(location.search.indexOf('intro')<0&&(sessionStorage.getItem('xm-intro')||matchMedia('(prefers-reduced-motion:reduce)').matches))d.classList.add('no-intro')}catch(e){}})(document.documentElement)</script>
+<title>Xiomy | Web Designer</title>
+<meta name="description" content="Diseño webs estratégicas con personalidad. Animación, interacción y diseño web. Explorando lugares, descubriendo marcas y creando experiencias digitales.">
+<!-- Vista previa: quitar la línea siguiente cuando la web tenga su dominio y quieras que Google la indexe -->
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<section id="collage" aria-label="Collage de fotos de Xiomy en Europa">
+ <div id="dim" class="board">
+  <figure class="f a"><img src="assets/img/riga-1.jpg" width="746" height="1000" alt="Xiomy caminando por la plaza del Ayuntamiento de Riga"><figcaption class="tag">Riga</figcaption></figure>
+  <figure class="f b"><img src="assets/img/riga-2.jpg" width="750" height="1000" alt="Xiomy frente a la Casa de los Cabezas Negras, en Riga"><figcaption class="tag">Riga, atardecer</figcaption></figure>
+  <figure class="f c"><img src="assets/img/retrato.jpg" width="533" height="800" alt="Retrato de Xiomy"><figcaption class="tag">Tu foto 3</figcaption></figure>
+  <figure class="f d"><img src="assets/img/riga-fachada.jpg" width="774" height="580" alt="Detalle de la fachada de la Casa de los Cabezas Negras"><figcaption class="tag">Casa de los Cabezas Negras</figcaption></figure>
+ </div>
+ <div id="lit" class="board" aria-hidden="true"></div>
+ <div id="lens"></div><div id="dot"></div>
+ <img id="mini" src="assets/logo/xm-hueso.svg" alt="" width="54">
+ <a id="skip" href="#hero">Entrar</a>
+ <p id="hint">Mueve el punto para descubrir</p>
+ <a id="desliza" href="#hero"><span>Desliza</span><i></i></a>
+ <div id="intro" aria-hidden="true">
+  <svg viewBox="456 353 330 194"><path id="introPath" pathLength="1" d="M507 375L545 430L478 524L510 524L561 452L600 506L639 452L690 524L722 524L639 407L600 461L577 428L615 375L583 375L561 406L539 375Z"/><circle id="introDot" cx="750" cy="512" r="12"/></svg>
+ </div>
+</section>
+
+<header id="hero">
+ <nav aria-label="Principal">
+  <a class="brand" href="#hero"><svg viewBox="456 353 330 194" width="56" aria-hidden="true"><path d="M507 375L545 430L478 524L510 524L561 452L600 506L639 452L690 524L722 524L639 407L600 461L577 428L615 375L583 375L561 406L539 375Z" fill="#F1EADF"/><circle class="dotl" cx="750" cy="512" r="12"/></svg><span>Xiomy | Web Designer</span></a>
+  <div class="links"><a href="#trabajos">Trabajos</a><a href="#ruta">Ruta</a><a class="btn" href="#ruta">Quiero mi web</a></div>
+ </nav>
+ <div class="hero">
+  <h1>Diseño webs estratégicas con personalidad.</h1>
+  <p class="sub">Animación · Interacción · Diseño web</p>
+  <p class="bio">Explorando lugares, descubriendo marcas y creando experiencias digitales.</p>
+  <a class="btn" href="#trabajos">Ver mis webs</a>
+ </div>
+</header>
+
+<section id="trabajos" aria-labelledby="t-h">
+ <h2 id="t-h">Webs con movimiento</h2>
+ <div class="lap">
+  <div class="scr">
+   <video id="vid" muted loop playsinline preload="none" aria-label="Grabación de la web del proyecto seleccionado"></video>
+   <div class="ph" id="ph"><b id="ph-n">La Pepa</b><small>Aquí va la grabación de esta web (MP4 y WebM, de 6 a 10 segundos)</small></div>
+  </div>
+  <div class="base"></div>
+ </div>
+ <div>
+  <!-- Cada botón = un proyecto. Para poner el vídeo: añade data-src="assets/video/la-pepa.mp4" -->
+  <div class="tabs" role="group" aria-label="Proyectos">
+   <button type="button" aria-pressed="true" data-n="La Pepa" data-t="Club gastronómico privado en Vilnius. Scrollytelling y animaciones al hacer scroll.">La Pepa</button>
+   <button type="button" aria-pressed="false" data-n="Proyecto 2" data-t="Descripción corta: qué hiciste y qué animación lleva.">Proyecto 2</button>
+   <button type="button" aria-pressed="false" data-n="Proyecto 3" data-t="Descripción corta: qué hiciste y qué animación lleva.">Proyecto 3</button>
+  </div>
+  <p id="cap">Club gastronómico privado en Vilnius. Scrollytelling y animaciones al hacer scroll.</p>
+ </div>
+</section>
+
+<section id="ruta"><h2>Riga es la primera parada de la ruta.</h2><p>Aquí irán los negocios latinos que voy descubriendo por Europa del Este, cada uno con su propia web.</p></section>
+<script src="js/main.js" defer></script>
+</body>
+</html>
