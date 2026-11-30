@@ -13,7 +13,6 @@
 
 <!-- Imagen principal del hero: carga prioritaria -->
 <link rel="preload" as="image" href="assets/img/hero-riga.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="assets/img/xiomy-cutout.webp" type="image/webp">
 
 <!-- Fuentes sin bloquear el primer render (el texto se ve ya con fuente de sistema y luego cambia) -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,13 +25,13 @@
 <body>
 
 <!-- ============================ HERO ============================
-     3 capas: 1 fondo (foto) · 2 texto · 3 primer plano (recorte).
+     Marco redondeado con 2 capas: 1 fondo (foto de Riga) · 2 texto.
      Todo el contenido está en el HTML desde el primer render; hero.js solo añade profundidad. -->
 <header id="hero" class="hero">
 
   <!-- Capa 1 · fondo -->
   <div class="hero__bg">
-    <img src="assets/img/hero-riga.jpg" alt="" width="1922" height="1249" fetchpriority="high" decoding="async">
+    <img src="assets/img/hero-riga.jpg" alt="Xiomy, diseñadora web, en la plaza del Ayuntamiento de Riga" width="1500" height="2010" fetchpriority="high" decoding="async">
   </div>
 
   <!-- Cabecera (logo y animación de trazo intactos) -->
@@ -57,10 +56,6 @@
       <a class="btn btn--glass" href="#mapa">Ver mis webs</a>
     </div>
   </div>
-
-  <!-- Capa 3 · primer plano (recorte sin fondo) -->
-  <img class="hero__cutout" src="assets/img/xiomy-cutout.webp" width="553" height="1331" alt="Xiomy, diseñadora web, caminando por la plaza del Ayuntamiento de Riga" decoding="async">
-  <div class="hero__floor" aria-hidden="true"></div>
 
   <!-- Visor + señal de paso al mapa (decorativos) -->
   <div class="hero__frame" aria-hidden="true">

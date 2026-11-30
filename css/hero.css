@@ -1,23 +1,26 @@
-/* Hero · inmersivo, 3 capas (1 fondo · 2 texto · 3 recorte) + visor + señal de paso al mapa.
+/* Hero · marco redondeado, 2 capas (1 fondo · 2 texto) + visor + señal de paso al mapa.
    Variables que mueve js/hero.js (opcionales; sin JS el hero se ve completo):
      --p   progreso de scroll 0→1 (profundidad + desvanecido)
      --mx/--my   posición del cursor -1→1 (paralaje suave, solo ratón) */
 
 .hero{
   position:relative;isolation:isolate;overflow:hidden;
-  height:100vh;height:100svh;min-height:640px;
+  margin:20px;border-radius:24px;border:1px solid var(--c2);       /* marco redondeado sobre fondo espresso */
+  height:calc(100vh - 40px);height:calc(100svh - 40px);min-height:600px;
   display:flex;align-items:center;
   padding:96px clamp(20px,6vw,104px) 0;
   background:var(--c0);
-  opacity:calc(1 - var(--p,0) * 1.15);          /* se desvanece al bajar hacia el mapa */
+  transform:scale(calc(1 - var(--p,0) * .04));                      /* al bajar: 1 → 0.96 */
+  opacity:calc(1 - var(--p,0) * 1.15);                              /* y se desvanece hacia «La ruta de mis webs» */
+  will-change:transform,opacity;
 }
 
 /* ---- Capa 1 · fondo (z-index 1) ---- */
 .hero__bg{position:absolute;inset:0;z-index:1;overflow:hidden}
 .hero__bg img{
-  display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;
+  display:block;width:100%;height:100%;object-fit:cover;object-position:50% 67%;
   filter:saturate(.92) sepia(.16) brightness(.94);
-  transform:translate3d(calc(var(--mx,0) * -8px),calc(var(--my,0) * -4px + var(--p,0) * 9vh),0) scale(1.06);
+  transform:translate3d(calc(var(--mx,0) * -8px),calc(var(--my,0) * -4px + var(--p,0) * 9vh),0) scale(-1.06,1.06);          /* scale(-1.06,1.06) = espejo horizontal: quítalo (scale(1.06)) si no lo quieres */
 }
 .hero__bg::after{                                 /* degradado lateral + fundido inferior hacia el mapa + velo superior para el menú */
   content:"";position:absolute;inset:0;
@@ -42,16 +45,6 @@
 }
 .hero__sub{margin-top:28px;max-width:34ch;font-size:clamp(16px,1.5vw,20px);line-height:1.5;color:var(--hu);opacity:.85}
 .hero__cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
-
-/* ---- Capa 3 · primer plano (z-index 3): recorte a la derecha del centro, apoyado abajo ---- */
-.hero__cutout{
-  position:absolute;z-index:3;bottom:0;left:65%;
-  height:min(64vh,860px);width:auto;aspect-ratio:553/1331;
-  pointer-events:none;user-select:none;
-  filter:saturate(.95) sepia(.1) drop-shadow(0 28px 40px rgba(0,0,0,.5)) drop-shadow(0 4px 10px rgba(0,0,0,.3));
-  transform:translate3d(calc(-50% + var(--mx,0) * 14px),calc(var(--my,0) * 6px),0);
-}
-.hero__floor{position:absolute;z-index:4;left:0;right:0;bottom:0;height:20%;pointer-events:none;background:linear-gradient(0deg,rgba(22,14,7,.7),rgba(22,14,7,0))}
 
 /* ---- Visor minimalista + REC ---- */
 .hero__frame{position:absolute;inset:0;z-index:5;pointer-events:none}
@@ -78,13 +71,12 @@
 /* ---- Portátiles pequeños y tablet: titular algo menor y silueta más a la derecha para no cortar letras ---- */
 @media(min-width:768px) and (max-width:1200px){
   .hero h1{font-size:6.2vw}
-  .hero__cutout{left:71%}
 }
 
 /* ---- Móvil (< 768px): texto arriba sobre degradado oscuro, silueta abajo a la derecha ---- */
 @media(max-width:767px){
-  .hero{align-items:flex-start;padding:92px 22px 0;min-height:680px}
-  .hero__bg img{object-position:58% 50%}
+  .hero{align-items:flex-start;padding:92px 22px 0;min-height:640px}
+  .hero__bg img{position:absolute;left:0;top:9%;object-position:43% 50%}
   .hero__bg::after{
     background:
       linear-gradient(180deg,var(--c0) 0%,rgba(22,14,7,.94) 40%,rgba(22,14,7,.4) 68%,rgba(22,14,7,.55) 100%),
@@ -95,8 +87,8 @@
   .hero h1{font-size:clamp(38px,11.4vw,56px);max-width:11ch}
   .hero__sub{margin-top:18px;font-size:16px;max-width:30ch}
   .hero__cta{margin-top:24px}
-  .hero__cta .btn{padding:15px 24px}
-  .hero__cutout{left:auto;right:-3%;height:44svh;transform:translate3d(0,calc(var(--p,0) * -4vh),0)}
+  .hero__cta{gap:10px}
+  .hero__cta .btn{padding:15px 20px}
   .hero__rec{top:auto;bottom:24px;right:22px;left:auto;display:none}
   .hero__frame .c{width:16px;height:16px}
   .hero__frame .c1,.hero__frame .c2{top:10px}.hero__frame .c3,.hero__frame .c4{bottom:10px}
@@ -107,8 +99,7 @@
 @media(prefers-reduced-motion:reduce){
   .hero__rec i,.hero__scroll i::after{animation:none}
   .hero__scroll i::after{transform:none;height:100%;opacity:.5}
-  .hero__bg img{transform:scale(1.02)}
+  .hero{transform:none}
+  .hero__bg img{transform:scale(-1.02,1.02)}
   .hero__copy{transform:none}
-  .hero__cutout{transform:translateX(-50%)}
 }
-@media(prefers-reduced-motion:reduce) and (max-width:767px){.hero__cutout{transform:none}}
