@@ -3,68 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>document.documentElement.classList.add('js')</script>
-<title>Xiomy | Web Designer</title>
-<meta name="description" content="Diseñadora web freelance para negocios latinos en Europa. Webs animadas, rápidas y listas para aparecer en Google.">
-<!-- Vista previa: quitar la línea siguiente cuando la web tenga su dominio y quieras que Google la indexe -->
+<title>Diseño web freelance para negocios latinos en Europa | Xiomy Web Designer</title>
+<meta name="description" content="Diseño web freelance para negocios latinos en Europa. Webs animadas, rápidas y listas para aparecer en Google.">
+<!-- Vista previa: quita la línea siguiente cuando la web tenga su dominio y quieras que Google la indexe -->
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#160E07">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Imagen principal del hero: carga prioritaria -->
 <link rel="preload" as="image" href="assets/img/hero-riga.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/xiomy-cutout.webp" type="image/webp">
+
+<!-- Fuentes sin bloquear el primer render (el texto se ve ya con fuente de sistema y luego cambia) -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
+
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/hero.css">
 </head>
 <body>
 
-<!-- HERO: el texto y la foto están en el HTML desde el primer instante.
-     La animación (logo, mira, capturas) es una capa encima, nunca una puerta. -->
-<header id="hero">
- <figure class="photo">
-  <img src="assets/img/hero-riga.jpg" width="750" height="1000" fetchpriority="high" alt="Xiomy sonriendo en la plaza del Ayuntamiento de Riga, frente a la Casa de los Cabezas Negras">
- </figure>
+<!-- ============================ HERO ============================
+     3 capas: 1 fondo (foto) · 2 texto · 3 primer plano (recorte).
+     Todo el contenido está en el HTML desde el primer render; hero.js solo añade profundidad. -->
+<header id="hero" class="hero">
 
- <nav aria-label="Principal">
-  <a class="brand" href="#hero"><svg viewBox="456 353 330 194" width="56" aria-hidden="true"><path class="xm" pathLength="1" d="M507 375L545 430L478 524L510 524L561 452L600 506L639 452L690 524L722 524L639 407L600 461L577 428L615 375L583 375L561 406L539 375Z"/><circle class="dotl" cx="750" cy="512" r="12"/></svg><span>Xiomy | Web Designer</span></a>
-  <div class="links"><a href="#trabajos">Trabajos</a><a href="#ruta">Ruta</a><a class="btn" href="https://wa.me/TUNUMERO?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a></div>
- </nav>
-
- <div class="hero-copy">
-  <h1>Diseñadora web freelance para negocios latinos en Europa</h1>
-  <p class="sub">Webs animadas, rápidas y listas para aparecer en Google. Explorando lugares, descubriendo marcas y creando experiencias digitales.</p>
-  <div class="cta">
-   <!-- TODO: cambia TUNUMERO por tu WhatsApp con prefijo, sin + ni espacios (ej. 37060000000). Está también en el menú. -->
-   <a class="btn" href="https://wa.me/TUNUMERO?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a>
-   <a class="btn ghost" href="#trabajos">Ver mis webs</a>
+  <!-- Capa 1 · fondo -->
+  <div class="hero__bg">
+    <img src="assets/img/hero-riga.jpg" alt="" width="1922" height="1249" fetchpriority="high" decoding="async">
   </div>
- </div>
 
- <!-- Etiquetas de negocios. Cada una enlaza a su proyecto en Trabajos (el orden = orden de las pestañas).
-      data-url = dirección que se ve en la ventanita · data-src = vídeo (opcional) de assets/video/ -->
- <ul class="targets" aria-label="Negocios con web diseñada por Xiomy">
-  <li><a class="target t0" href="#trabajos" data-n="La Pepa" data-k="Club gastronómico" data-url="la-pepa.vercel.app"><i></i>La Pepa · Vilnius</a></li>
-  <li><a class="target t1" href="#trabajos" data-n="Peruvian Terminal" data-k="Restaurante peruano" data-url="Peruvian Terminal"><i></i>Peruvian Terminal · Tallin</a></li>
-  <li><a class="target t2" href="#trabajos" data-n="Vinería de Chile" data-k="Wine bar y tienda" data-url="vineriachile.com"><i></i>Vinería de Chile · Vilnius</a></li>
- </ul>
+  <!-- Cabecera (logo y animación de trazo intactos) -->
+  <nav class="site-nav" aria-label="Principal">
+    <a class="brand" href="#hero"><svg viewBox="456 353 330 194" width="56" aria-hidden="true"><path class="xm" pathLength="1" d="M507 375L545 430L478 524L510 524L561 452L600 506L639 452L690 524L722 524L639 407L600 461L577 428L615 375L583 375L561 406L539 375Z"/><circle class="dotl" cx="750" cy="512" r="12"/></svg><span>Xiomy | Web Designer</span></a>
+    <div class="links">
+      <a href="#trabajos">Trabajos</a>
+      <a href="#proceso">Mi proceso</a>
+      <a href="#faq">FAQ</a>
+      <!-- TODO: cambia TUNUMERO por tu WhatsApp con prefijo, sin + ni espacios (ej. 37060000000) -->
+      <a class="btn btn--sm" href="https://wa.me/TUNUMERO?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a>
+    </div>
+  </nav>
 
- <!-- Capa animada (decorativa) -->
- <div id="br" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
- <div id="tag" aria-hidden="true">Capturado</div>
- <div id="flash" aria-hidden="true"></div>
- <div id="ret" aria-hidden="true">
-  <svg viewBox="0 0 80 80"><g class="ring"><circle cx="40" cy="40" r="17"/></g><g class="cross"><path d="M40 10V28M40 52V70M10 40H28M52 40H70"/></g><circle class="pt" cx="40" cy="40" r="2.4"/></svg>
- </div>
- <div id="win" aria-hidden="true">
-  <div class="inner">
-   <div class="bar"><i></i><i></i><i></i><span class="url"></span><span class="rec">REC</span></div>
-   <div class="scr">
-    <div class="page"><small class="k"></small><b class="nm"></b><span class="ln" style="width:86%"></span><span class="ln" style="width:64%"></span><span class="img"></span><span class="ln" style="width:78%"></span><span class="ln" style="width:52%"></span><span class="img b"></span></div>
-    <video muted loop playsinline preload="none"></video>
-   </div>
+  <!-- Capa 2 · texto -->
+  <div class="hero__copy">
+    <p class="eyebrow">Animación · Interacción · Diseño web</p>
+    <h1>Diseño webs estratégicas con <em>personalidad.</em></h1>
+    <p class="hero__sub">Explorando lugares, descubriendo marcas y creando experiencias digitales.</p>
+    <div class="hero__cta">
+      <a class="btn btn--solid" href="https://wa.me/TUNUMERO?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a>
+      <a class="btn btn--glass" href="#mapa">Ver mis webs</a>
+    </div>
   </div>
- </div>
- <p id="count" aria-hidden="true">Negocios capturados: <b id="cn">00</b></p>
+
+  <!-- Capa 3 · primer plano (recorte sin fondo) -->
+  <img class="hero__cutout" src="assets/img/xiomy-cutout.webp" width="553" height="1331" alt="Xiomy, diseñadora web, caminando por la plaza del Ayuntamiento de Riga" decoding="async">
+  <div class="hero__floor" aria-hidden="true"></div>
+
+  <!-- Visor + señal de paso al mapa (decorativos) -->
+  <div class="hero__frame" aria-hidden="true">
+    <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
+    <p class="hero__rec"><i></i>REC · RIGA</p>
+  </div>
+  <a class="hero__scroll" href="#mapa" aria-hidden="true" tabindex="-1"><i></i><span>Explorar la ruta ↓</span></a>
 </header>
+
+<!-- ============ MAPA BÁLTICO (marcador de posición: aquí irán los proyectos) ============ -->
+<section id="mapa" class="soon soon--map" aria-labelledby="mapa-h">
+  <p class="eyebrow">Mapa Báltico</p>
+  <h2 id="mapa-h">La ruta de mis webs</h2>
+  <p>Próximamente: cada negocio, en su ciudad, sobre el mapa.</p>
+</section>
 
 <section id="trabajos" aria-labelledby="t-h">
  <h2 id="t-h">Webs con movimiento</h2>
@@ -87,6 +98,12 @@
 </section>
 
 <section id="ruta"><h2>Riga es la primera parada de la ruta.</h2><p>Aquí irán los negocios latinos que voy descubriendo por Europa del Este, cada uno con su propia web.</p></section>
+
+<!-- Marcadores de posición para los enlaces del menú: sustitúyelos por tus secciones -->
+<section id="proceso" class="soon"><p class="eyebrow">Mi proceso</p><h2>Cómo trabajo, paso a paso</h2><p>Próximamente.</p></section>
+<section id="faq" class="soon"><p class="eyebrow">FAQ</p><h2>Preguntas frecuentes</h2><p>Próximamente.</p></section>
+
+<script src="js/hero.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

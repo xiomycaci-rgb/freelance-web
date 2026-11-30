@@ -3,52 +3,37 @@
 HTML, CSS y JavaScript puros: sin framework, sin instalar nada. Se puede subir tal cual a GitHub.
 
 ```
-index.html          La página (hero, trabajos, ruta)
-css/styles.css      Estilos y paleta (variables --c0 … --hu al inicio)
-js/main.js          Hero animado (mira + capturas) y pestañas de trabajos
-assets/img/         hero-riga.jpg (la foto del hero)
-assets/logo/        Logo XM en hueso y en café (SVG)
-assets/video/       Aquí van las grabaciones de tus webs
-favicon.svg         Icono de la pestaña (XM con su punto)
+index.html          Página: hero, mapa (marcador), trabajos, ruta, proceso y FAQ (marcadores)
+css/styles.css      Paleta oficial (variables), base, cabecera + logo, botones, resto de secciones
+css/hero.css        Solo el hero (3 capas, visor, señal de paso al mapa, móvil, movimiento reducido)
+js/hero.js          Profundidad del hero: scroll + paralaje de ratón (opcional: sin él el hero se ve igual)
+js/main.js          Pestañas y vídeo de la sección Trabajos
+assets/img/         hero-riga.jpg (fondo) · xiomy-cutout.webp (recorte)
+assets/logo/        Logo XM en marfil y en café (SVG)
 ```
 
-## Verla en tu computadora
-Desde la carpeta: `python3 -m http.server 3000` y abre <http://localhost:3000>.
+Verla en local: `python3 -m http.server 3000` y abre <http://localhost:3000>.
 
-## El hero
-El texto y la foto están en el HTML desde el primer instante; la animación es una capa encima.
+## Hero
+- **Capa 1 (z 1)** fondo: `hero-riga.jpg` a sangre, con degradado lateral y fundido inferior hacia el mapa.
+- **Capa 2 (z 2)** texto a la izquierda; "con" pasa ligeramente por detrás de la silueta.
+- **Capa 3 (z 3)** `xiomy-cutout.webp` a la derecha del centro, 64 % de la altura del viewport, apoyada abajo, con sombra ambiental.
+- Visor (esquinas + `REC · RIGA`) y señal `EXPLORAR LA RUTA ↓`: decorativos (`aria-hidden`).
+- Al bajar, el hero se desvanece hacia `#mapa`. "Ver mis webs" y la señal enlazan a `#mapa`.
+- `prefers-reduced-motion`: sin paralaje ni movimiento de scroll, sin parpadeo REC ni línea animada, logo sin animación.
 
-**Secuencia (~3 s, luego en bucle):** el monograma XM se dibuja y se acopla al menú → la X se abre y se vuelve una mira → recorre las 3 etiquetas → se fija en una, los corchetes se cierran, "CAPTURADO" + destello → la etiqueta se vuelve una ventana de navegador → contador "Negocios capturados".
+### Recursos de imagen
+- `hero-riga.jpg` es **la parte superior de tu foto original** (sin ti), para que no aparezcas duplicada detrás del recorte.
+- `xiomy-cutout.webp` está reconstruido a partir del original en alta resolución, usando tu recorte como máscara (el que enviaste era de 431×578 px y se veía borroso a tamaño grande).
 
-- **Escritorio:** la mira sigue al cursor con suavidad. Al pasar por una etiqueta la captura; clic (en la etiqueta o en la ventana) lleva a ese proyecto en Trabajos. Si el cursor sale del hero, vuelve el modo automático.
-- **Móvil / tablet:** sin cursor personalizado; la mira recorre sola las etiquetas y se puede tocar una.
-- **Reducir movimiento:** foto estática, mira estática, nada automático.
+### Ajustes rápidos (en `css/hero.css`)
+- Tamaño del recorte: `.hero__cutout { height: min(64vh, 860px) }` (entre 58 y 65 vh)
+- Posición del recorte: `left: 65%`
+- Cuánto pasa el texto por detrás: tamaño del `h1` y `left` del recorte
 
-## Cambiar cosas
-- **WhatsApp:** en `index.html` busca `TUNUMERO` (2 sitios: menú y botón del hero) y pon tu número con prefijo, sin + ni espacios.
-- **Título y subtítulo del hero:** `<h1>` y `<p class="sub">` en `index.html`.
-- **Foto del hero:** reemplaza `assets/img/hero-riga.jpg` (mismo nombre). Ideal: vertical 3:4, 1500 px de alto o más, JPG/WebP.
-- **Etiquetas de negocios:** los 3 `<a class="target">` del hero. `data-n` = nombre, `data-k` = tipo, `data-url` = lo que se ve en la barra de la ventana. El orden es el de las pestañas de Trabajos. Posiciones: `.t0 .t1 .t2` en `css/styles.css` (hay un bloque para escritorio y otro para móvil).
-- **Vídeo dentro de la ventana del hero:** añade `data-src="assets/video/la-pepa.mp4"` a la etiqueta. Sin vídeo se ve una página de ejemplo que se desplaza.
-- **Videos de la sección Trabajos:**
-  1. Graba cada web (1440×900, 6 a 10 s, sin sonido) y expórtala en MP4 (y WebM si puedes), de 1 a 2 MB.
-  2. Guárdala en `assets/video/`, por ejemplo `la-pepa.mp4`.
-  3. En el botón del proyecto de `index.html` añade `data-src="assets/video/la-pepa.mp4"`.
-  4. Cambia `data-n` (nombre) y `data-t` (descripción corta) de cada botón.
-- **Colores:** variables al inicio de `css/styles.css`.
-
-## Subir a GitHub (sin comandos)
-1. En github.com: **New repository** → nombre `xiomy-web` → Create (sin README).
-2. **uploading an existing file** y arrastra **el contenido** de la carpeta (no la carpeta) → **Commit changes**.
-
-## Verla en línea
-- **GitHub Pages:** Settings → Pages → Branch `main` / `/ (root)` → Save.
-- **Vercel:** Add New → Project → importa el repositorio → Framework "Other" → Deploy.
-
-## Pendiente antes de publicar en el dominio definitivo
-- [ ] Poner tu número en `TUNUMERO` (WhatsApp).
-- [ ] Quitar `<meta name="robots" content="noindex">` de `index.html`.
-- [ ] Añadir `<link rel="canonical">` con el dominio, y un `sitemap.xml`.
-- [ ] Alojar las fuentes (Sora y DM Sans) en `assets/fonts/` en vez de Google Fonts (más rápido y más privado).
-- [ ] Revisar las descripciones de Peruvian Terminal y Vinería de Chile en las pestañas de Trabajos.
-- [ ] Añadir "Quién soy", "Cómo trabajo" y "Contacto".
+## Pendiente
+- [ ] Cambiar `TUNUMERO` por tu WhatsApp (2 sitios en `index.html`: menú y botón del hero), con prefijo y sin + ni espacios.
+- [ ] Sustituir los marcadores `#mapa` (Mapa Báltico), `#proceso` y `#faq` por sus secciones reales.
+- [ ] Quitar `<meta name="robots" content="noindex">` al publicar en el dominio definitivo.
+- [ ] Alojar las fuentes (Sora, DM Sans, Instrument Serif) en `assets/fonts/`.
+- [ ] Menú en móvil: los enlaces de texto se ocultan por debajo de 900 px (queda el botón `Quiero mi web`).
