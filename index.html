@@ -21,6 +21,7 @@
 
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/map.css">
 </head>
 <body>
 
@@ -53,7 +54,7 @@
     <p class="hero__sub">Explorando lugares, descubriendo marcas y creando experiencias digitales.</p>
     <div class="hero__cta">
       <a class="btn btn--solid" href="https://wa.me/TUNUMERO?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a>
-      <a class="btn btn--glass" href="#mapa">Ver mis webs</a>
+      <a class="btn btn--glass" href="#trabajos">Ver mis webs</a>
     </div>
   </div>
 
@@ -62,43 +63,31 @@
     <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
     <p class="hero__rec"><i></i>REC · RIGA</p>
   </div>
-  <a class="hero__scroll" href="#mapa" aria-hidden="true" tabindex="-1"><i></i><span>Explorar la ruta ↓</span></a>
+  <a class="hero__scroll" href="#trabajos" aria-hidden="true" tabindex="-1"><i></i><span>Explorar la ruta ↓</span></a>
 </header>
 
-<!-- ============ MAPA BÁLTICO (marcador de posición: aquí irán los proyectos) ============ -->
-<section id="mapa" class="soon soon--map" aria-labelledby="mapa-h">
-  <p class="eyebrow">Mapa Báltico</p>
-  <h2 id="mapa-h">La ruta de mis webs</h2>
-  <p>Próximamente: cada negocio, en su ciudad, sobre el mapa.</p>
-</section>
-
-<section id="trabajos" aria-labelledby="t-h">
- <h2 id="t-h">Webs con movimiento</h2>
- <div class="lap">
-  <div class="scr">
-   <video id="vid" muted loop playsinline preload="none" aria-label="Grabación de la web del proyecto seleccionado"></video>
-   <div class="ph" id="ph"><b id="ph-n">La Pepa</b><small>Aquí va la grabación de esta web (MP4 y WebM, de 6 a 10 segundos)</small></div>
+<!-- ============ SECCIÓN 2 · LA RUTA DE MIS WEBS (mapa panorámico claro) ============
+     Todo el contenido del mapa sale de src/data/projects.js -->
+<section id="trabajos" class="route" aria-labelledby="route-h">
+  <div class="route__map" id="route-map">
+    <noscript><p class="route__nojs">Proyectos: Peruvian Terminal (Tallin); Tiki Taka, La Pepa y Vinería de Chile (Vilna).</p></noscript>
   </div>
-  <div class="base"></div>
- </div>
- <div>
-  <!-- Cada botón = un proyecto. Para poner el vídeo: añade data-src="assets/video/la-pepa.mp4" -->
-  <div class="tabs" role="group" aria-label="Proyectos">
-   <button type="button" aria-pressed="true" data-n="La Pepa" data-t="Club gastronómico privado en Vilnius. Scrollytelling y animaciones al hacer scroll.">La Pepa</button>
-   <button type="button" aria-pressed="false" data-n="Peruvian Terminal" data-t="Restaurante peruano en Ülemiste, Tallin. Descripción corta: qué hiciste y qué animación lleva.">Peruvian Terminal</button>
-   <button type="button" aria-pressed="false" data-n="Vinería de Chile" data-t="Wine bar y tienda de vinos chilenos en el casco antiguo de Vilna. Descripción corta: qué hiciste y qué animación lleva.">Vinería de Chile</button>
+  <div class="route__title">
+    <p class="eyebrow">Mapa Báltico</p>
+    <h2 id="route-h">La ruta de mis <em>webs</em></h2>
+    <p class="route__text">Cada negocio, en su ciudad. Haz clic en un pin para ver las webs que he diseñado allí.</p>
+    <ul class="legend" aria-hidden="true">
+      <li><i class="k-won"></i>Conquistado</li>
+      <li><i class="k-soon"></i>Por conquistar</li>
+    </ul>
   </div>
-  <p id="cap">Club gastronómico privado en Vilnius. Scrollytelling y animaciones al hacer scroll.</p>
- </div>
 </section>
-
-<section id="ruta"><h2>Riga es la primera parada de la ruta.</h2><p>Aquí irán los negocios latinos que voy descubriendo por Europa del Este, cada uno con su propia web.</p></section>
 
 <!-- Marcadores de posición para los enlaces del menú: sustitúyelos por tus secciones -->
 <section id="proceso" class="soon"><p class="eyebrow">Mi proceso</p><h2>Cómo trabajo, paso a paso</h2><p>Próximamente.</p></section>
 <section id="faq" class="soon"><p class="eyebrow">FAQ</p><h2>Preguntas frecuentes</h2><p>Próximamente.</p></section>
 
 <script src="js/hero.js" defer></script>
-<script src="js/main.js" defer></script>
+<script type="module" src="src/main.js"></script>
 </body>
 </html>

@@ -60,32 +60,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--hu);outline-offset:
 @media(max-width:900px){.links a:not(.btn){display:none}}
 @media(max-width:480px){.brand span{display:none}}
 
-/* ---------- Marcadores de posición (mapa, proceso, FAQ) ---------- */
+/* ---------- Marcadores de posición (proceso, FAQ) ---------- */
 .soon{padding:clamp(72px,10vw,140px) clamp(20px,5vw,64px);background:var(--c0);display:grid;gap:14px;align-content:center;justify-items:start;border-top:1px solid rgba(152,136,116,.2)}
 .soon h2{font:600 clamp(26px,4vw,48px)/1.05 var(--sans);letter-spacing:-.03em;max-width:18ch}
 .soon p:last-child{color:var(--c4);font-size:18px;max-width:46ch}
-.soon--map{min-height:100vh;min-height:100svh;border-top:0}
-
-/* ---------- Trabajos: tus webs dentro del ordenador ---------- */
-#trabajos{background:var(--c4);color:var(--c0);padding:clamp(56px,9vw,120px) clamp(20px,5vw,64px);display:grid;gap:40px;justify-items:center}
-#trabajos h2{font:600 clamp(28px,4.4vw,56px)/1.05 var(--sans);letter-spacing:-.03em;justify-self:start;max-width:16ch}
-.lap{width:min(920px,100%)}
-.lap .scr{position:relative;aspect-ratio:16/10;background:var(--c0);border:10px solid var(--c0);border-bottom-width:12px;border-radius:14px 14px 4px 4px;overflow:hidden;box-shadow:0 30px 60px rgba(22,14,7,.35)}
-.lap .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph{position:absolute;inset:0;display:grid;place-content:center;gap:8px;text-align:center;padding:20px;background:linear-gradient(135deg,var(--c1),var(--c2));color:var(--hu)}
-.ph[hidden]{display:none}
-.ph b{font:600 clamp(22px,3.6vw,44px)/1.1 var(--sans)}
-.ph small{color:var(--c4);font-size:14px}
-.base{height:14px;margin:0 -3%;background:linear-gradient(var(--c2),var(--c1));border-radius:0 0 18px 18px}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.tabs button{font:500 14px var(--body);background:none;color:var(--c0);border:1px solid var(--c0);border-radius:99px;padding:8px 18px;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--c0);color:var(--hu)}
-#cap{text-align:center;max-width:52ch;margin:16px auto 0;font-size:17px}
-#ruta{padding:80px clamp(20px,5vw,64px);background:var(--c0);min-height:60vh}
-#ruta h2{font:600 clamp(26px,4vw,48px)/1.05 var(--sans);letter-spacing:-.03em;max-width:18ch}
-#ruta p{margin-top:16px;max-width:46ch;color:var(--c4);font-size:18px}
 
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .dotl,.ph{animation:none}.btn{transition:none}
+ .dotl{animation:none}.btn{transition:none}
 }

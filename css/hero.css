@@ -4,13 +4,13 @@
      --mx/--my   posición del cursor -1→1 (paralaje suave, solo ratón) */
 
 .hero{
-  position:relative;isolation:isolate;overflow:hidden;
+  position:sticky;top:20px;z-index:1;isolation:isolate;overflow:hidden;      /* se queda quieto mientras la tarjeta clara sube por encima */
   margin:20px;border-radius:24px;border:1px solid var(--c2);       /* marco redondeado sobre fondo espresso */
   height:calc(100vh - 40px);height:calc(100svh - 40px);min-height:600px;
   display:flex;align-items:center;
   padding:96px clamp(20px,6vw,104px) 0;
   background:var(--c0);
-  transform:scale(calc(1 - var(--p,0) * .04));                      /* al bajar: 1 → 0.96 */
+  transform:scale(calc(1 - var(--p,0) * .05));                      /* al bajar: 1 → 0.95 */
   opacity:calc(1 - var(--p,0) * 1.15);                              /* y se desvanece hacia «La ruta de mis webs» */
   will-change:transform,opacity;
 }

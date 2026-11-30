@@ -16,6 +16,8 @@
     ticking = false;
     var p = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * 0.85)));
     hero.style.setProperty("--p", p.toFixed(3));
+    hero.style.visibility = p >= 1 ? "hidden" : "";
+    hero.style.pointerEvents = p > 0.5 ? "none" : "";
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   addEventListener("scroll", onScroll, { passive: true });
