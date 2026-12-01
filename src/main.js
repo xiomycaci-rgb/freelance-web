@@ -7,7 +7,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mapRoot = document.getElementById('route-map');
 const journey = !reduce && !!document.querySelector('.brand .dotl');       // punto viajero: solo con movimiento permitido
 
-const map = mapRoot ? initRouteMap(mapRoot, { autoplay: !journey }) : null;
+const map = mapRoot ? initRouteMap(mapRoot, { autoplay: !journey }) : null;   // con el punto, la ruta la dibuja él; si falla, se dibuja sola
 const traveler = initTraveler();   // curva de «Cómo trabajo»
 
 if (journey && map && traveler) {

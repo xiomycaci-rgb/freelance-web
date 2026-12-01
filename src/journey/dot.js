@@ -3,9 +3,12 @@
    Tallin → Riga → Vilna → Varsovia (dibujándola a su paso) y sigue hasta la curva de «Cómo trabajo»,
    donde pasa a ir ligado al scroll sobre el sendero.
 
+   El punto ACOMPAÑA el dibujo de la ruta: va en la cabeza de la línea punteada y cada pin aparece cuando él llega a su ciudad.
+   Para que el mapa nunca se quede vacío esperando al scroll, en cuanto se ve la primera ciudad el vuelo se completa solo (por tiempo)
+   y hay una red de seguridad que dibuja la ruta entera si algo se atasca. Los pins y las ventanas de webs son los de siempre (src/map/route-map.js).
    Es un único elemento fijo (position:fixed) que se recoloca en cada frame con 4 fases:
      1 · logo → primera ciudad   (ligado al scroll mientras el mapa sube sobre el hero)
-     2 · ruta del mapa            (por tiempo: se mueve de ciudad en ciudad y la línea se dibuja con él)
+     2 · ruta del mapa            (por tiempo: va de ciudad en ciudad y la línea se dibuja con él)
      3 · mapa → curva de proceso  (ligado al scroll: se «despega» de Varsovia y baja hasta el inicio de la curva)
      4 · curva de «Cómo trabajo»  (lo mueve traveler.js según el scroll)
    Es decorativo (aria-hidden). Con prefers-reduced-motion no se activa: el logo conserva su punto y todo aparece ya dibujado. */
@@ -14,6 +17,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);   // in-out cúbica
 const READ = 0.5;                                  // misma «línea de lectura» que traveler.js
 const ARRIVE = 0.985;                              // progreso del mapa a partir del cual el punto ya está en la 1ª ciudad
+const FLY = 1000;                                  // ms que tarda en completarse el vuelo logo → 1ª ciudad una vez que esta se ve
 
 export function initJourney({ map, traveler }) {
   const brandSvg = document.querySelector('.brand svg');
@@ -47,7 +51,7 @@ export function initJourney({ map, traveler }) {
   }
 
   /* ---- estado ---- */
-  let born = false, arrived = false, playing = false, t0 = 0, dotT = 0, lineT = 0;
+  let born = false, started = false, tStart = 0, arrived = false, playing = false, t0 = 0, dotT = 0, lineT = 0;
   let raf = 0, ticking = false;
 
   /* posición del punto del logo en pantalla (el logo se acopla con una animación; se mide cada vez) */
@@ -66,22 +70,31 @@ export function initJourney({ map, traveler }) {
     const p = clamp((vh - cr.top) / (vh - 20));                       // mismo progreso que js/hero.js
     let pos, k = 1;
 
-    if (p < ARRIVE) {
+    /* ¿Ya se ve la primera ciudad? Entonces el vuelo se completa solo (aunque se pare el scroll) */
+    const first = map.pointAt(0);
+    const t_ = now || performance.now();
+    if (!started && first && (p >= 0.3 || (p > 0.05 && first.y < vh * 0.9))) { started = true; tStart = t_; }
+    if (started && p < 0.05) { started = false; arrived = false; playing = false; dotT = 0; }   // volvió arriba: el punto vuelve a casa
+    let f = ease(clamp(p / ARRIVE));
+    if (started) f = Math.max(f, ease(clamp((t_ - tStart) / FLY)));
+
+    if (f < 1) {
       /* Fase 1 · del logo a la primera ciudad, en curva (baja y luego gira hacia el pin) */
       arrived = false; playing = false; dotT = 0;
-      const L = logoPos(), T = map.pointAt(0);
+      const L = logoPos(), T = first;
       if (!T) return;
-      const e = ease(p / ARRIVE);
+      const e = f;
       const C = { x: L.x + (T.x - L.x) * 0.1, y: L.y + (T.y - L.y) * 0.95 };
       pos = { x: lerp(lerp(L.x, C.x, e), lerp(C.x, T.x, e), e), y: lerp(lerp(L.y, C.y, e), lerp(C.y, T.y, e), e) };
       k = 0.62 + 0.38 * e;
       el.classList.toggle('is-idle', sy < 2 && p === 0);
+      if (started) schedule();                                        // el vuelo corre por tiempo
     } else {
       el.classList.remove('is-idle');
-      if (!arrived) { arrived = true; playing = true; t0 = now || performance.now(); dotT = 0; }
-      /* Fase 2 · ruta */
+      if (!arrived) { arrived = true; playing = true; t0 = t_; dotT = 0; }
+      /* Fase 2 · ruta: el punto va en la cabeza de la línea y cada pin aparece cuando llega */
       if (playing) {
-        const el_ = (now || performance.now()) - t0;
+        const el_ = t_ - t0;
         dotT = routeAt(el_);
         if (el_ >= total) { dotT = 1; playing = false; }
         if (dotT > lineT) { lineT = dotT; map.setRoute(lineT); }
@@ -130,6 +143,13 @@ export function initJourney({ map, traveler }) {
     setTimeout(res, 2400);                                            // por si la animación ya terminó o no llega el evento
   });
   done.then(birth);
+
+  /* red de seguridad: si el mapa lleva un rato a la vista y la ruta no ha empezado, se dibuja entera (el mapa nunca queda vacío) */
+  let safety = 0;
+  new IntersectionObserver((es) => {
+    clearTimeout(safety);
+    if (es.some((e) => e.isIntersecting) && lineT === 0) safety = setTimeout(() => { if (lineT === 0) { lineT = 1; map.setRoute(1); } }, 4500);
+  }, { threshold: 0.1 }).observe(section);
 
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
