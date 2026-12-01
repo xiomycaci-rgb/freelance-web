@@ -1,0 +1,27 @@
+/* Punto viajero único (src/journey/dot.js): nace del logo, baja al mapa, recorre la ruta y sigue por la curva de «Cómo trabajo».
+   Núcleo marfil #F5EFE6 con aro espresso #160E07 y resplandor/aro que respira.
+   Sobre fondo oscuro brilla en crema; sobre el mapa claro (.is-light) el aro espresso y una sombra lo hacen legible. */
+
+.jd{position:fixed;left:0;top:0;z-index:60;width:0;height:0;pointer-events:none;will-change:transform;opacity:0;transition:opacity .35s ease}
+.jd.is-born{opacity:1}
+.jd.is-off{opacity:0}
+.jd__s{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.jd__core{position:absolute;left:-12px;top:-12px;width:24px;height:24px;box-sizing:border-box;border-radius:50%;
+  background:#F5EFE6;border:5px solid #160E07;
+  box-shadow:0 0 0 6px rgba(152,136,116,.28),0 0 18px 4px rgba(176,157,131,.5);
+  transition:box-shadow .3s ease}
+.jd__pulse{position:absolute;left:-12px;top:-12px;width:24px;height:24px;box-sizing:border-box;border-radius:50%;
+  border:1.5px solid #B09D83;opacity:0;animation:jd-pulse 2.4s ease-out infinite}
+@keyframes jd-pulse{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}
+
+.jd.is-light .jd__core{box-shadow:0 0 0 6px rgba(105,89,77,.22),0 8px 18px rgba(22,14,7,.3)}
+.jd.is-light .jd__pulse{border-color:#69594D}
+
+/* quieto junto al logo: bota como el punto original */
+.jd.is-idle .jd__core{animation:bote 2.4s ease-in-out infinite}
+
+/* se esconden el punto del logo (nace de él) y el del sendero (ahora lo lleva este) */
+.js-journey .brand .dotl{opacity:0;animation:none}
+.js-journey .timeline__dot{display:none}
+
+@media(prefers-reduced-motion:reduce){.jd{display:none}}

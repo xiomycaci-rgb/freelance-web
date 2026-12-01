@@ -17,7 +17,7 @@ export function initTraveler() {
   const dot = document.querySelector('.timeline__dot');
   const steps = [...document.querySelectorAll('.step')];
   const nodes = steps.map((s) => s.querySelector('.step__node'));
-  if (!section || !timeline || !pathSvg || !base || !fill || !dot || !steps.length) return;
+  if (!section || !timeline || !pathSvg || !base || !fill || !dot || !steps.length) return null;
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let LEN = 1;
@@ -49,7 +49,7 @@ export function initTraveler() {
 
   if (reduce) {
     dot.style.display = 'none';
-    layout(); steps.forEach((s) => s.classList.add('is-lit')); addEventListener('resize', layout); return;
+    layout(); steps.forEach((s) => s.classList.add('is-lit')); addEventListener('resize', layout); return null;
   }
 
   /* longitud de la curva cuyo punto está a la altura local `y` (la curva siempre baja → bisección) */
@@ -59,9 +59,8 @@ export function initTraveler() {
     return (lo + hi) / 2;
   }
 
-  let ticking = false;
-  function frame() {
-    ticking = false;
+  /* Estado del recorrido para el scroll actual: dónde está el punto sobre la curva y a qué altura de documento */
+  function compute() {
     const sy = scrollY, vh = innerHeight;
     const sTop = section.getBoundingClientRect().top + sy;                 // borde superior de #proceso (documento)
     const tTop = timeline.getBoundingClientRect().top + sy;
@@ -71,6 +70,13 @@ export function initTraveler() {
 
     const prog = clamp((read - sTop) / Math.max(1, y4 - sTop));            // 0 % → 100 %
     const l = lengthAtY(prog * end.y), p = fill.getPointAtLength(l);       // el punto sobre la curva
+    return { l, p, tTop, sy };
+  }
+
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const { l, p, tTop, sy } = compute();
     dot.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
     fill.style.strokeDashoffset = (LEN - l).toFixed(1);
 
@@ -81,6 +87,14 @@ export function initTraveler() {
     });
   }
 
+  /* Posición del punto en pantalla (px de ventana): la usa el punto viajero único (src/journey/dot.js) */
+  function point() {
+    const m = pathSvg.getScreenCTM(); if (!m) return null;
+    const { p } = compute();
+    const q = new DOMPoint(p.x, p.y).matrixTransform(m);
+    return { x: q.x, y: q.y };
+  }
+
   function refresh() { layout(); frame(); }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   addEventListener('scroll', onScroll, { passive: true });
@@ -89,4 +103,5 @@ export function initTraveler() {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
   if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(timeline);
   refresh();
+  return { point };
 }
