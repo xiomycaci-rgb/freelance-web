@@ -25,7 +25,7 @@
 /* Contacto: lo usan los botones «Quiero una web así» y «Conquistar este lugar».
    whatsapp: tu número con prefijo, sin + ni espacios (ej. '37060000000') */
 export const CONTACT = {
-  whatsapp: 'TUNUMERO',
+  whatsapp: '34624409049',
   message: 'Hola Xiomy, quiero mi web',
 };
 

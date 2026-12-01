@@ -28,8 +28,7 @@ En `CITIES` de `src/data/projects.js`, dentro de `projects` de la ciudad: `id, n
 `vercel.json` fuerza a publicar la raíz del proyecto. Importante: no llames `public` a ninguna carpeta; Vercel publicaría solo esa carpeta y daría 404.
 
 ## Pendiente
-- Cambiar `TUNUMERO` (WhatsApp) en `index.html` (2 sitios) y en `CONTACT.whatsapp` de `projects.js`.
-- Cambiar `hola@TUDOMINIO.com` (cierre `#contacto` y footer) por tu correo, y `TUNUMERO` en el footer/cierre.
+- Contacto ya configurado: WhatsApp +34 624 409 049 y correo xiomycardecie01@outlook.es (en `index.html` y `CONTACT.whatsapp` de `src/data/projects.js`).
 - Quitar `noindex` al publicar; autoalojar las fuentes.
 
 ## Cabecera fija, FAQ, cierre y footer

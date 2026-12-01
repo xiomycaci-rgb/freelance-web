@@ -49,7 +49,7 @@ html:not(.js) .faq__i{display:none}
 /* ---------- Footer editorial ---------- */
 .foot{background:#160E07;border-top:1px solid #331E12;padding:clamp(56px,7vw,96px) clamp(20px,5vw,64px) 28px}
 .foot__grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(36px,5vw,80px)}
-.foot__name{font:italic 400 clamp(52px,6vw,84px)/.9 var(--serif);letter-spacing:-.01em;color:#F5EFE6}
+.foot__name{font:500 24px/1.2 var(--sans);letter-spacing:-.01em;color:#F5EFE6}
 .foot__role{margin-top:12px;font:500 12px/1.2 var(--body);letter-spacing:.18em;text-transform:uppercase;color:#988874}
 .foot__desc{margin-top:18px;max-width:34ch;font:400 15px/1.65 var(--body);color:#B09D83}
 .foot .eyebrow{color:#988874;margin-bottom:20px}
