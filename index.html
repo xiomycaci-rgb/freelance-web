@@ -85,7 +85,7 @@
 </section>
 
 <!-- Marcador de posición para el enlace FAQ del menú: sustitúyelo por tu sección -->
-<!-- ============ SECCIÓN 3 · CÓMO TRABAJO (línea de tiempo en zigzag) ============
+<!-- ============ SECCIÓN 3 · CÓMO TRABAJO (camino curvo en S) ============
      El «punto viajero» (src/process/traveler.js) baja por la ruta del mapa y rellena la línea. -->
 <section id="proceso" class="process" aria-labelledby="proceso-h">
   <header class="process__head">
@@ -93,42 +93,45 @@
     <h2 id="proceso-h"><span>Cómo</span> <em>trabajo</em></h2>
   </header>
 
-  <ol class="timeline">
-    <li class="timeline__rail" aria-hidden="true"><span class="timeline__line"><i class="timeline__fill"></i></span></li>
-    <li class="step step--l">
-      <div class="step__body">
-        <span class="step__num" aria-hidden="true">01</span>
-        <h3>Reserva</h3>
-        <p>Firmas el acuerdo, pagas el anticipo y me mandas tu identidad.</p>
-        <p class="step__sub">*En paralelo te envío una guía en PDF para sacar tu dominio si todavía no lo tienes. Siempre queda a tu nombre.</p>
-      </div>
-      <span class="step__node" aria-hidden="true"></span>
-    </li>
-    <li class="step step--r">
-      <div class="step__body">
-        <span class="step__num" aria-hidden="true">02</span>
-        <h3>Maqueta</h3>
-        <p>Te muestro la página principal con animaciones en 4 días.</p>
-      </div>
-      <span class="step__node" aria-hidden="true"></span>
-    </li>
-    <li class="step step--l">
-      <div class="step__body">
-        <span class="step__num" aria-hidden="true">03</span>
-        <h3>Contenido</h3>
-        <p>Apruebas la maqueta y me pasas los textos e imágenes finales.</p>
-      </div>
-      <span class="step__node" aria-hidden="true"></span>
-    </li>
-    <li class="step step--r">
-      <div class="step__body">
-        <span class="step__num" aria-hidden="true">04</span>
-        <h3>Publicación</h3>
-        <p>Tu web online en 12–15 días desde que recibo el contenido final.</p>
-      </div>
-      <span class="step__node" aria-hidden="true"></span>
-    </li>
-  </ol>
+  <div class="timeline">
+    <!-- Sendero en S: lo dibuja src/process/traveler.js a partir de la posición de cada paso -->
+    <svg class="timeline__path" aria-hidden="true" focusable="false"><path class="timeline__base"/><path class="timeline__fill"/></svg>
+    <ol class="steps">
+      <li class="step step--l">
+        <span class="step__node" aria-hidden="true"></span>
+        <div class="step__body">
+          <span class="step__num" aria-hidden="true">01</span>
+          <h3>Reserva</h3>
+          <p>Firmas el acuerdo, pagas el anticipo y me mandas tu identidad.</p>
+          <p class="step__sub">*En paralelo te envío una guía en PDF para sacar tu dominio si todavía no lo tienes. Siempre queda a tu nombre.</p>
+        </div>
+      </li>
+      <li class="step step--r">
+        <span class="step__node" aria-hidden="true"></span>
+        <div class="step__body">
+          <span class="step__num" aria-hidden="true">02</span>
+          <h3>Maqueta</h3>
+          <p>Te muestro la página principal con animaciones en 4 días.</p>
+        </div>
+      </li>
+      <li class="step step--l">
+        <span class="step__node" aria-hidden="true"></span>
+        <div class="step__body">
+          <span class="step__num" aria-hidden="true">03</span>
+          <h3>Contenido</h3>
+          <p>Apruebas la maqueta y me pasas los textos e imágenes finales.</p>
+        </div>
+      </li>
+      <li class="step step--r">
+        <span class="step__node" aria-hidden="true"></span>
+        <div class="step__body">
+          <span class="step__num" aria-hidden="true">04</span>
+          <h3>Publicación</h3>
+          <p>Tu web online en 12–15 días desde que recibo el contenido final.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
 
   <p class="process__note">*Si se demora el contenido o la aprobación, también se mueve la fecha de entrega.</p>
 </section>

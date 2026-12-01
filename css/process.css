@@ -1,5 +1,5 @@
 /* Sección 3 · «Cómo trabajo». Solo la paleta: #160E07 · #331E12 · #69594D · #988874 · #B09D83 · #F5EFE6 (sin terracota).
-   Línea de tiempo abierta en zigzag, sin tarjetas ni cajas. El punto viajero y el relleno los mueve src/process/traveler.js. */
+   Camino curvo en S + tipografía gigante, sin tarjetas ni cajas. El sendero, el punto viajero y el encendido de pasos los mueve src/process/traveler.js. */
 
 .process{position:relative;background:#160E07;padding:clamp(96px,12vw,170px) clamp(20px,5vw,64px) clamp(96px,12vw,150px)}
 .process__head{display:grid;gap:18px;justify-items:center;text-align:center}
@@ -7,45 +7,48 @@
 .process h2{font:600 clamp(38px,5.4vw,72px)/1 var(--sans);letter-spacing:-.04em;color:#F5EFE6}
 .process h2 em{font:italic 400 1.08em/.9 var(--serif);letter-spacing:-.01em;color:#B09D83}
 
-.timeline{position:relative;max-width:1080px;margin:clamp(64px,8vw,110px) auto 0;padding:0;list-style:none;display:grid;gap:clamp(56px,8vw,108px)}
-.timeline__rail{position:absolute;inset:0;pointer-events:none}
-.timeline__line{position:absolute;left:50%;top:24px;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,#331E12 0%,#69594D 50%,#331E12 100%)}
-.timeline__fill{position:absolute;inset:0;background:#B09D83;transform:scaleY(0);transform-origin:top;will-change:transform}
+.timeline{position:relative;max-width:1180px;margin:clamp(64px,8vw,110px) auto 0}
+.timeline__path{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.timeline__base,.timeline__fill{fill:none;stroke-linecap:round}
+.timeline__base{stroke:#331E12;stroke-width:3}
+.timeline__fill{stroke:#B09D83;stroke-width:3}
 
-.step{position:relative;display:grid;grid-template-columns:1fr 120px 1fr;align-items:start;opacity:.4;transition:opacity .6s ease}
-.step.is-lit{opacity:1}
-.step__body{grid-row:1;max-width:400px}
-.step--l .step__body{grid-column:1;justify-self:end;text-align:right;padding-right:18px}
-.step--r .step__body{grid-column:3;justify-self:start;text-align:left;padding-left:18px}
-.step__num{display:block;font:italic 400 48px/1 var(--serif);color:#988874;transition:color .6s ease}
-.step h3{margin-top:14px;font:600 clamp(21px,2vw,26px)/1.15 var(--sans);letter-spacing:-.02em;color:#B09D83;transition:color .6s ease}
-.step p{margin-top:10px;font:400 16px/1.55 var(--body);color:#F5EFE6;opacity:.8}
-.step .step__sub{margin-top:14px;font-size:14px;color:#B09D83;opacity:1}
+.steps{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:clamp(72px,9vw,130px)}
+.step{display:flex}
+.step--l{justify-content:flex-start;text-align:left}
+.step--r{justify-content:flex-end;text-align:left}
+.step__body{width:min(440px,38%)}
+.step__num{display:block;font:italic 400 clamp(72px,9.4vw,110px)/1 var(--serif);color:#331E12;transition:color .7s ease}
+.step h3{margin-top:10px;font:600 clamp(28px,3.3vw,38px)/1.1 var(--sans);letter-spacing:-.03em;color:#F5EFE6;opacity:.4;transition:opacity .7s ease}
+.step p{margin-top:12px;font:400 17px/1.55 var(--body);color:#F5EFE6;opacity:.3;transition:opacity .7s ease}
+.step .step__sub{margin-top:16px;font-size:14px;color:#B09D83}
 .step.is-lit .step__num{color:#B09D83}
-.step.is-lit h3{color:#F5EFE6}
+.step.is-lit h3{opacity:1}
+.step.is-lit p{opacity:.8}
+.step.is-lit .step__sub{opacity:1}
 
-/* nodo en la línea central + conector horizontal fino */
-.step__node{grid-column:2;grid-row:1;justify-self:center;position:relative;z-index:1;width:14px;height:14px;margin-top:17px;border-radius:50%;background:#160E07;border:1.5px solid #69594D;transition:background .6s ease,border-color .6s ease,box-shadow .6s ease}
-.step__node::before{content:"";position:absolute;top:50%;width:53px;height:0;border-top:1px solid #69594D}
-.step--l .step__node::before{right:calc(100% + 1.5px)}
-.step--r .step__node::before{left:calc(100% + 1.5px)}
-.step.is-lit .step__node{background:#B09D83;border-color:#B09D83;box-shadow:0 0 0 6px rgba(152,136,116,.28)}
+/* nodo sobre el sendero (lo coloca el JS) */
+.step__node{position:absolute;z-index:1;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#160E07;border:2px solid #69594D;transition:background .6s ease,border-color .6s ease,box-shadow .6s ease}
+.step.is-lit .step__node{background:#B09D83;border-color:#B09D83;box-shadow:0 0 0 7px rgba(152,136,116,.28)}
 
 .process__note{margin:clamp(48px,6vw,76px) auto 0;max-width:46ch;text-align:center;font:400 14px/1.5 var(--body);color:#988874}
 
-/* Punto viajero: círculo crema piedra con halo arena. Viaja por el documento (posición absoluta). */
-.traveler{position:absolute;z-index:5;top:0;left:0;width:18px;height:18px;margin:0;border-radius:50%;background:#B09D83;
-  box-shadow:0 0 0 1.5px #69594D,0 0 0 8px rgba(152,136,116,.38);pointer-events:none;opacity:0;will-change:transform,opacity}
+/* Punto viajero: ancla de tamaño 0 que se mueve por el documento; el círculo es ::before.
+   Sobre el mapa claro se agranda y lleva un aro espresso para que se vea bien. */
+.traveler{position:absolute;z-index:5;top:0;left:0;width:0;height:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.traveler::before,.traveler::after{content:"";position:absolute;border-radius:50%}
+.traveler::before{left:-11px;top:-11px;width:22px;height:22px;box-sizing:border-box;background:#F5EFE6;border:2.5px solid #B09D83;
+  filter:drop-shadow(0 0 10px rgba(176,157,131,.5));transition:transform .45s var(--e),box-shadow .45s ease}
+.traveler::after{left:-11px;top:-11px;width:22px;height:22px;border:1.5px solid #B09D83;animation:traveler-pulse 2.4s ease-out infinite}
+.traveler.on-map::before{transform:scale(1.5);box-shadow:0 0 0 3px #160E07,0 0 0 11px rgba(22,14,7,.16),0 6px 18px rgba(22,14,7,.35)}
+@keyframes traveler-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
 
 @media(max-width:767px){
-  .process{padding-inline:0}
-  .process__head,.process__note{padding-inline:20px}
-  .timeline{margin-inline:0;padding-right:20px}
-  .timeline__line{left:20px}
-  .step{grid-template-columns:40px 1fr}
-  .step__node{grid-column:1}
-  .step .step__body,.step--l .step__body,.step--r .step__body{grid-column:2;justify-self:start;text-align:left;max-width:none;padding:0 0 0 14px}
-  .step__node::before,.step--l .step__node::before,.step--r .step__node::before{left:calc(100% + 1.5px);right:auto;width:14px}
-  .step__num{font-size:40px}
+  .process{padding-inline:20px}
+  .step,.step--l,.step--r{justify-content:flex-start}
+  .step__body{width:100%;padding-left:52px}
+  .step__num{font-size:68px}
+  .step h3{font-size:28px}
+  .step p{font-size:16px}
 }
-@media(prefers-reduced-motion:reduce){.step,.step__num,.step h3,.step__node{transition:none}}
+@media(prefers-reduced-motion:reduce){.step__num,.step h3,.step p,.step__node,.traveler::before{transition:none}.traveler::after{animation:none}}

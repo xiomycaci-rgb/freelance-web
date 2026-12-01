@@ -1,8 +1,9 @@
-/* Punto viajero (el punto del logo XM).
-   1) Recorre la ruta punteada del mapa mientras el usuario baja el scroll.
-   2) Al llegar al borde inferior del mapa desciende (con una curva suave) hasta el inicio de la línea de «Cómo trabajo».
-   3) Después acompaña la lectura: rellena la línea y enciende cada paso al tocar su nodo.
-   Con prefers-reduced-motion no hay punto: la línea y los pasos aparecen ya encendidos. */
+/* Punto viajero + camino curvo en S de «Cómo trabajo».
+   1) El punto recorre la ruta punteada del mapa mientras el usuario baja el scroll.
+   2) Al llegar al borde inferior del mapa desciende (con una curva suave) hasta el inicio del sendero.
+   3) Después sigue exactamente las curvas del sendero (que se rellena en crema piedra) y enciende cada paso al tocar su nodo.
+   El sendero se calcula a partir de la posición real de los pasos, así que se adapta a cualquier ancho.
+   Con prefers-reduced-motion no hay punto: el sendero y los pasos aparecen ya encendidos. */
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
@@ -13,43 +14,73 @@ export function initTraveler() {
   const svg = route && route.ownerSVGElement;
   const mapSec = document.getElementById('trabajos');
   const timeline = document.querySelector('.timeline');
-  const line = document.querySelector('.timeline__line');
+  const pathSvg = document.querySelector('.timeline__path');
+  const base = document.querySelector('.timeline__base');
   const fill = document.querySelector('.timeline__fill');
   const steps = [...document.querySelectorAll('.step')];
   const nodes = steps.map((s) => s.querySelector('.step__node'));
-  if (!route || !svg || !mapSec || !timeline || !line || !fill || !steps.length) return;
+  if (!route || !svg || !mapSec || !timeline || !pathSvg || !base || !fill || !steps.length) return;
 
-  /* La línea termina en el centro del último nodo (no se alarga hasta el final de la lista) */
+  let LEN = 1;
+  /* Sendero en S: sale del centro, pasa por el nodo de cada paso (alternando derecha/izquierda) con tangentes verticales */
   function layout() {
-    const last = nodes[nodes.length - 1].getBoundingClientRect(), tl = timeline.getBoundingClientRect();
-    line.style.bottom = Math.max(0, tl.bottom - (last.top + last.height / 2)) + 'px';
+    const W = timeline.clientWidth, H = timeline.clientHeight, narrow = W < 700;
+    const cx = narrow ? 22 : W / 2, A = narrow ? 9 : Math.min(W * 0.15, 175);
+    const tr = timeline.getBoundingClientRect();
+    const pts = [{ x: cx, y: 0 }];
+    steps.forEach((s, i) => {
+      const num = s.querySelector('.step__num').getBoundingClientRect();
+      const y = num.top + num.height / 2 - tr.top;
+      const x = narrow ? cx + (i % 2 ? -A : A) : cx + (i % 2 ? -A : A);   // pasos 1 y 3 → sendero a la derecha (texto a la izquierda); 2 y 4 → a la izquierda
+      pts.push({ x, y });
+      nodes[i].style.left = x.toFixed(1) + 'px'; nodes[i].style.top = y.toFixed(1) + 'px';
+    });
+    let d = `M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], m = (a.y + b.y) / 2;
+      d += `C${a.x.toFixed(1)} ${m.toFixed(1)} ${b.x.toFixed(1)} ${m.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    }
+    pathSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    base.setAttribute('d', d); fill.setAttribute('d', d);
+    LEN = fill.getTotalLength();
+    fill.style.strokeDasharray = LEN;
+    if (reduce) fill.style.strokeDashoffset = 0;
   }
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { layout(); steps.forEach((s) => s.classList.add('is-lit')); fill.style.transform = 'scaleY(1)'; addEventListener('resize', layout); return; }
+  if (reduce) { layout(); steps.forEach((s) => s.classList.add('is-lit')); addEventListener('resize', layout); return; }
+  fill.style.strokeDashoffset = 1e6;
 
   const dot = document.createElement('div');
   dot.className = 'traveler';
   dot.setAttribute('aria-hidden', 'true');
   document.body.appendChild(dot);
-  const LEN = route.getTotalLength();
+  const RLEN = route.getTotalLength();
 
-  /* punto de la ruta (fracción 0-1) en coordenadas de pantalla */
+  /* punto de la ruta del mapa (fracción 0-1) en coordenadas de pantalla */
   function routePoint(f) {
-    const p = route.getPointAtLength(LEN * f), m = svg.getScreenCTM();
+    const p = route.getPointAtLength(RLEN * f), m = svg.getScreenCTM();
     return { x: p.x * m.a + p.y * m.c + m.e, y: p.x * m.b + p.y * m.d + m.f };
   }
+  /* longitud del sendero cuyo punto está a la altura local `y` (el sendero siempre baja, así que se busca por bisección) */
+  function lengthAtY(y) {
+    let lo = 0, hi = LEN;
+    for (let i = 0; i < 22; i++) { const mid = (lo + hi) / 2; if (fill.getPointAtLength(mid).y < y) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
 
+  let ticking = false;
   function frame() {
     ticking = false;
     const sy = scrollY, vh = innerHeight, vw = document.documentElement.clientWidth;
-    const mr = mapSec.getBoundingClientRect(), mapTop = mr.top + sy;
-    const lr = line.getBoundingClientRect(), lineTop = lr.top + sy, lineH = lr.height, lineX = lr.left + lr.width / 2;
+    const mr = mapSec.getBoundingClientRect(), mapTop = mr.top + sy, mapBottom = mapTop + mr.height;
+    const tr = timeline.getBoundingClientRect(), tTop = tr.top + sy, tLeft = tr.left + scrollX;
+    const start = fill.getPointAtLength(0), end = fill.getPointAtLength(LEN);
 
     const S0 = mapTop - 20;                       // mapa asentado en pantalla
     const S1 = S0 + mr.height * 0.5;              // el punto llega a Varsovia
-    const S2 = Math.max(S1 + 80, lineTop - vh * READ);   // …y baja hasta el inicio de la línea
-    let x, y, o = 1;
+    const S2 = Math.max(S1 + 80, tTop - vh * READ);   // …y baja hasta el inicio del sendero
+    let x, y, o = 1, drawn = 0;
 
     if (sy < S0) {
       const p = routePoint(0); x = p.x; y = p.y + sy; o = 0;
@@ -59,26 +90,30 @@ export function initTraveler() {
     } else if (sy < S2) {
       const t = (sy - S1) / (S2 - S1), p = routePoint(1);
       const bend = vw > 767 ? -Math.min(vw * 0.2, 280) : 0;         // rodea el titular «Cómo trabajo»
-      x = lerp(p.x, lineX, ease(t)) + Math.sin(Math.PI * t) * bend;
-      y = lerp(p.y + sy, lineTop, ease(t));          // y de Varsovia en el documento → inicio de la línea
+      x = lerp(p.x, tLeft + start.x, ease(t)) + Math.sin(Math.PI * t) * bend;
+      y = lerp(p.y + sy, tTop + start.y, ease(t));
     } else {
-      x = lineX; y = clamp(sy + vh * READ, lineTop, lineTop + lineH);
+      const ly = clamp(sy + vh * READ - tTop, 0, end.y);
+      const l = lengthAtY(ly), p = fill.getPointAtLength(l);
+      x = tLeft + p.x; y = tTop + p.y; drawn = l;
     }
     dot.style.opacity = o;
-    dot.style.transform = `translate3d(${(x - 9).toFixed(1)}px,${(y - 9).toFixed(1)}px,0)`;
+    dot.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+    dot.classList.toggle('on-map', y < mapBottom);
+    fill.style.strokeDashoffset = (LEN - drawn).toFixed(1);
 
-    fill.style.transform = `scaleY(${clamp((y - lineTop) / lineH).toFixed(4)})`;
     steps.forEach((s, i) => {
       const nr = nodes[i].getBoundingClientRect();
       s.classList.toggle('is-lit', y >= nr.top + sy + nr.height / 2 - 2);
     });
   }
 
-  let ticking = false;
+  function refresh() { layout(); frame(); }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { layout(); onScroll(); });
-  layout(); frame();
-  addEventListener('load', () => { layout(); frame(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); frame(); });
+  addEventListener('resize', refresh);
+  addEventListener('load', refresh);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+  if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(timeline);
+  refresh();
 }
