@@ -1,0 +1,71 @@
+/* Xiomy | Web Designer · estilos globales (tokens, base, cabecera, botones, secciones).
+   El hero vive en css/hero.css */
+
+/* ---------- Paleta oficial ---------- */
+:root{
+  --c0:#160E07;   /* Espresso profundo (fondo / texto oscuro) */
+  --c1:#331E12;   /* Marrón cacao */
+  --c2:#69594D;   /* Piedra cálida */
+  --c3:#988874;   /* Arena tostada (bordes) */
+  --c4:#B09D83;   /* Crema piedra */
+  --hu:#F5EFE6;   /* Marfil suave (titulares) */
+  --hu2:rgba(245,239,230,.85);
+  --ac:#C85A32;   /* Terracota: solo REC y detalles sutiles */
+  --e:cubic-bezier(.65,0,.2,1);
+  --sans:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Instrument Serif','Playfair Display',Georgia,'Times New Roman',serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--c0);scroll-behavior:smooth}
+body{background:var(--c0);color:var(--hu);font:400 16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hu);outline-offset:3px}
+.eyebrow{font:500 12px/1.2 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--c4)}
+
+/* ---------- Cabecera ---------- */
+.site-nav{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:15px;padding:calc(22px + env(safe-area-inset-top)) clamp(20px,5vw,64px) 0}
+.site-nav a{text-decoration:none;color:var(--hu2)}
+.site-nav a:hover{color:var(--hu)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--hu)!important;font-weight:500}
+.brand svg{overflow:visible}
+.xm{fill:var(--hu)}
+.dotl{fill:var(--hu);transform-box:fill-box;transform-origin:center;animation:bote 2.4s ease-in-out infinite}
+.links{display:flex;align-items:center;gap:clamp(18px,2.4vw,32px)}
+@keyframes bote{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}58%{transform:translateY(0)}72%{transform:translateY(-4px)}86%{transform:translateY(0)}}
+
+/* Logo: se dibuja grande arriba y se acopla al menú (solo si hay movimiento permitido) */
+@media(prefers-reduced-motion:no-preference){
+ .xm{fill-opacity:0;stroke:var(--hu);stroke-width:5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trazo .95s cubic-bezier(.6,0,.3,1) forwards,relleno .4s .8s ease forwards}
+ .brand svg{transform-origin:0 0;animation:acopla .95s 1s var(--e) both}
+ .brand span{animation:aparece .5s 1.5s both}
+ .brand .dotl{animation:aparece .4s .9s both,bote 2.4s 1.9s ease-in-out infinite}
+}
+@keyframes trazo{to{stroke-dashoffset:0}}
+@keyframes relleno{to{fill-opacity:1;stroke-opacity:0}}
+@keyframes acopla{from{transform:scale(2.7)}to{transform:scale(1)}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;font:500 15px/1 var(--body);border-radius:99px;padding:16px 30px;text-decoration:none;transition:transform .25s,background .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn--solid{background:var(--hu);color:var(--c0)!important}
+.btn--solid:hover{background:#fff}
+.btn--glass{background:rgba(22,14,7,.45);border:1px solid var(--c3);color:var(--hu)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn--glass:hover{border-color:var(--hu)}
+.btn--sm{padding:10px 20px;font-size:14px;background:rgba(22,14,7,.45);border:1px solid var(--c3);color:var(--hu)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn--sm:hover{border-color:var(--hu)}
+
+@media(max-width:900px){.links a:not(.btn){display:none}}
+@media(max-width:480px){.brand span{display:none}}
+
+/* ---------- Marcadores de posición (proceso, FAQ) ---------- */
+.soon{padding:clamp(72px,10vw,140px) clamp(20px,5vw,64px);background:var(--c0);display:grid;gap:14px;align-content:center;justify-items:start;border-top:1px solid rgba(152,136,116,.2)}
+.soon h2{font:600 clamp(26px,4vw,48px)/1.05 var(--sans);letter-spacing:-.03em;max-width:18ch}
+.soon p:last-child{color:var(--c4);font-size:18px;max-width:46ch}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .dotl{animation:none}.btn{transition:none}
+}

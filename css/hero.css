@@ -1,0 +1,105 @@
+/* Hero · marco redondeado, 2 capas (1 fondo · 2 texto) + visor + señal de paso al mapa.
+   Variables que mueve js/hero.js (opcionales; sin JS el hero se ve completo):
+     --p   progreso de scroll 0→1 (profundidad + desvanecido)
+     --mx/--my   posición del cursor -1→1 (paralaje suave, solo ratón) */
+
+.hero{
+  position:sticky;top:20px;z-index:1;isolation:isolate;overflow:hidden;      /* se queda quieto mientras la tarjeta clara sube por encima */
+  margin:20px;border-radius:24px;border:1px solid var(--c2);       /* marco redondeado sobre fondo espresso */
+  height:calc(100vh - 40px);height:calc(100svh - 40px);min-height:600px;
+  display:flex;align-items:center;
+  padding:96px clamp(20px,6vw,104px) 0;
+  background:var(--c0);
+  transform:scale(calc(1 - var(--p,0) * .05));                      /* al bajar: 1 → 0.95 */
+  opacity:calc(1 - var(--p,0) * 1.15);                              /* y se desvanece hacia «La ruta de mis webs» */
+  will-change:transform,opacity;
+}
+
+/* ---- Capa 1 · fondo (z-index 1) ---- */
+.hero__bg{position:absolute;inset:0;z-index:1;overflow:hidden}
+.hero__bg img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:50% 67%;
+  filter:saturate(.92) sepia(.16) brightness(.94);
+  transform:translate3d(calc(var(--mx,0) * -8px),calc(var(--my,0) * -4px + var(--p,0) * 9vh),0) scale(-1.06,1.06);          /* scale(-1.06,1.06) = espejo horizontal: quítalo (scale(1.06)) si no lo quieres */
+}
+.hero__bg::after{                                 /* degradado lateral + fundido inferior hacia el mapa + velo superior para el menú */
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(22,14,7,.88) 0%,rgba(22,14,7,.55) 45%,rgba(22,14,7,.12) 100%),
+    linear-gradient(0deg,var(--c0) 0%,rgba(22,14,7,0) 24%),
+    linear-gradient(180deg,rgba(22,14,7,.5) 0%,rgba(22,14,7,0) 20%);
+}
+
+/* ---- Capa 2 · texto (z-index 2): a la izquierda, pasa por detrás de la silueta ---- */
+.hero__copy{
+  position:relative;z-index:2;max-width:72vw;
+  transform:translate3d(calc(var(--mx,0) * -4px),calc(var(--p,0) * -6vh),0);
+}
+.hero__copy .eyebrow{margin-bottom:26px}
+.hero h1{
+  font:600 clamp(40px,7.2vw,150px)/.98 var(--sans);letter-spacing:-.04em;color:var(--hu);
+  text-wrap:balance;max-width:12ch;
+}
+.hero h1 em{                                      /* única palabra en serif cursiva */
+  font:italic 400 1.08em/.9 var(--serif);letter-spacing:-.01em;color:var(--c4);padding-right:.04em;
+}
+.hero__sub{margin-top:28px;max-width:34ch;font-size:clamp(16px,1.5vw,20px);line-height:1.5;color:var(--hu);opacity:.85}
+.hero__cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---- Visor minimalista + REC ---- */
+.hero__frame{position:absolute;inset:0;z-index:5;pointer-events:none}
+.hero__frame .c{position:absolute;width:22px;height:22px;border:1px solid var(--c3);opacity:.9}
+.hero__frame .c1{left:16px;top:16px;border-right:0;border-bottom:0}
+.hero__frame .c2{right:16px;top:16px;border-left:0;border-bottom:0}
+.hero__frame .c3{left:16px;bottom:16px;border-right:0;border-top:0}
+.hero__frame .c4{right:16px;bottom:16px;border-left:0;border-top:0}
+.hero__rec{position:absolute;top:92px;right:clamp(20px,5vw,64px);display:flex;align-items:center;gap:9px;font:500 11px/1 var(--body);letter-spacing:.2em;color:var(--c4);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hero__rec i{width:7px;height:7px;border-radius:50%;background:var(--ac);animation:rec 2s ease-in-out infinite}
+@keyframes rec{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---- Señal de paso al mapa ---- */
+.hero__scroll{
+  position:absolute;z-index:5;left:50%;bottom:24px;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;
+  font:500 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--c4);white-space:nowrap;
+  text-shadow:0 1px 10px rgba(0,0,0,.8);
+}
+.hero__scroll i{position:relative;display:block;width:1px;height:44px;background:rgba(176,157,131,.25);overflow:hidden}
+.hero__scroll i::after{content:"";position:absolute;left:0;top:0;width:100%;height:55%;background:var(--c4);animation:baja 2.2s var(--e) infinite}
+@keyframes baja{0%{transform:translateY(-100%)}70%,100%{transform:translateY(190%)}}
+
+/* ---- Portátiles pequeños y tablet: titular algo menor y silueta más a la derecha para no cortar letras ---- */
+@media(min-width:768px) and (max-width:1200px){
+  .hero h1{font-size:6.2vw}
+}
+
+/* ---- Móvil (< 768px): texto arriba sobre degradado oscuro, silueta abajo a la derecha ---- */
+@media(max-width:767px){
+  .hero{align-items:flex-start;padding:92px 22px 0;min-height:640px}
+  .hero__bg img{position:absolute;left:0;top:9%;object-position:43% 50%}
+  .hero__bg::after{
+    background:
+      linear-gradient(180deg,var(--c0) 0%,rgba(22,14,7,.94) 40%,rgba(22,14,7,.4) 68%,rgba(22,14,7,.55) 100%),
+      linear-gradient(0deg,var(--c0) 0%,rgba(22,14,7,0) 20%);
+  }
+  .hero__copy{max-width:none}
+  .hero__copy .eyebrow{font-size:11px;margin-bottom:18px}
+  .hero h1{font-size:clamp(38px,11.4vw,56px);max-width:11ch}
+  .hero__sub{margin-top:18px;font-size:16px;max-width:30ch}
+  .hero__cta{margin-top:24px}
+  .hero__cta{gap:10px}
+  .hero__cta .btn{padding:15px 20px}
+  .hero__rec{top:auto;bottom:24px;right:22px;left:auto;display:none}
+  .hero__frame .c{width:16px;height:16px}
+  .hero__frame .c1,.hero__frame .c2{top:10px}.hero__frame .c3,.hero__frame .c4{bottom:10px}
+  .hero__frame .c1,.hero__frame .c3{left:10px}.hero__frame .c2,.hero__frame .c4{right:10px}
+}
+
+/* ---- Movimiento reducido: todo quieto (el desvanecido de opacidad se mantiene, no es movimiento) ---- */
+@media(prefers-reduced-motion:reduce){
+  .hero__rec i,.hero__scroll i::after{animation:none}
+  .hero__scroll i::after{transform:none;height:100%;opacity:.5}
+  .hero{transform:none}
+  .hero__bg img{transform:scale(-1.02,1.02)}
+  .hero__copy{transform:none}
+}
