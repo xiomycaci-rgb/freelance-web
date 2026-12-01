@@ -4,4 +4,4 @@ import { initTraveler } from './process/traveler.js';
 
 const mapRoot = document.getElementById('route-map');
 if (mapRoot) initRouteMap(mapRoot);
-initTraveler();   // punto viajero: ruta del mapa → línea de tiempo de «Cómo trabajo»
+initTraveler();   // punto luminoso ligado a la curva de «Cómo trabajo»
