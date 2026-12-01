@@ -1,0 +1,50 @@
+/* Sección 4 · «Sobre mí». Solo la paleta: #160E07 · #331E12 · #69594D · #988874 · #B09D83 · #F5EFE6.
+   2 columnas (58 / 42) sin cajas; el recorte se apoya al ras del borde inferior de la sección. */
+
+.about{position:relative;min-height:560px;background:#160E07;padding:clamp(88px,10vw,150px) clamp(20px,5vw,64px) 0;overflow:hidden;border-top:1px solid #331E12}
+.about__inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:58% 42%;align-items:end}
+
+.about__copy{align-self:center;padding:0 clamp(16px,3vw,48px) clamp(72px,9vw,130px) 0}
+.about .eyebrow{color:#988874;margin-bottom:20px}
+.about h2{font:600 44px/1.05 var(--sans);letter-spacing:-.035em;color:#F5EFE6}
+.about h2 em{font:italic 400 1.1em/.9 var(--serif);letter-spacing:-.01em;color:#B09D83}
+.about__text{margin-top:26px;max-width:52ch;font:400 clamp(16px,1.35vw,19px)/1.65 var(--body);color:#F5EFE6;opacity:.82}
+
+.about__facts{margin:44px 0 0;padding:0;list-style:none;display:flex;max-width:520px}
+.about__facts li{flex:1;padding:2px 18px;border-left:1px solid #331E12;font:500 14px/1.35 var(--body);color:#B09D83}
+.about__facts li:first-child{padding-left:0;border-left:0}
+
+.about__photo{position:relative;align-self:end;display:flex;justify-content:center;line-height:0}
+.about__photo::before{                              /* resplandor radial muy suave detrás de la silueta */
+  content:"";position:absolute;left:50%;bottom:0;width:130%;aspect-ratio:1;transform:translate(-50%,28%);
+  background:radial-gradient(closest-side,rgba(51,30,18,.95) 0%,rgba(51,30,18,.55) 45%,rgba(51,30,18,0) 100%);
+}
+.about__photo img{position:relative;display:block;height:480px;width:auto;max-width:100%;object-fit:contain;object-position:bottom;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}   /* el recorte original acaba en seco a la izquierda: se difumina */
+
+/* Escritorio: foto pegada al borde izquierdo y al inferior; el corte recto del brazo queda oculto contra el borde de la pantalla
+   y el hombro natural mira hacia el centro. El texto va a la derecha. */
+@media(min-width:861px){
+  .about__inner{display:flex;justify-content:flex-end}
+  .about__copy{width:58%;margin-left:auto;padding-left:clamp(16px,3vw,48px);padding-right:0}
+  .about__photo{position:absolute;left:0;bottom:0;align-self:auto}
+  .about__photo img{
+    -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 18%);
+    mask-image:linear-gradient(to top,transparent 0%,#000 18%);   /* solo el degradado inferior */
+  }
+}
+
+@media(max-width:860px){
+  .about{padding-top:clamp(72px,14vw,110px)}
+  .about__inner{grid-template-columns:1fr}
+  .about__copy{padding:0 0 48px}
+  .about h2{font-size:clamp(36px,10vw,44px)}
+  .about__facts{flex-wrap:wrap;gap:14px 0}
+  .about__photo{justify-content:center}
+  .about__photo img{height:min(420px,95vw)}
+}
+@media(max-width:480px){
+  .about__facts{display:grid;gap:0}
+  .about__facts li,.about__facts li:first-child{padding:12px 0;border-left:0;border-top:1px solid #331E12}
+  .about__facts li:first-child{border-top:1px solid #331E12}
+}
