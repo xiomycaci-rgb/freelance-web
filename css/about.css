@@ -22,17 +22,18 @@
 .about__photo img{position:relative;display:block;height:480px;width:auto;max-width:100%;object-fit:contain;object-position:bottom;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}   /* el recorte original acaba en seco a la izquierda: se difumina */
 
-/* Escritorio: foto grande pegada al borde izquierdo e inferior (el corte recto del brazo queda contra el borde de la pantalla)
-   y texto a solo 64px de su silueta, para que formen un conjunto. --ph = altura de la foto (ancho = 0.687 × alto). */
+/* Escritorio: foto grande pegada al borde izquierdo e inferior y texto centrado en el espacio que queda a su derecha.
+   --ph = altura de la foto (ancho = 0.687 × alto). */
 @media(min-width:861px){
-  .about{--ph:clamp(420px,40vw,580px);--pad:clamp(20px,5vw,64px)}
-  .about__inner{display:block;max-width:none;margin:0;padding-left:calc(var(--ph) * .687 + 64px - var(--pad))}
-  .about__copy{max-width:640px;margin:0;padding-left:0;padding-right:0}
+  .about{--ph:clamp(520px,56vw,820px)}
+  .about__inner{display:flex;align-items:center;justify-content:center;max-width:none;margin:0;
+    min-height:calc(var(--ph) - 24px);padding-left:calc(var(--ph) * .687)}
+  .about__copy{width:100%;max-width:600px;margin:0 clamp(20px,4vw,64px);padding:0 0 clamp(24px,5vw,72px)}
   .about__photo{position:absolute;left:0;bottom:0;align-self:auto}
   .about__photo img{
     height:var(--ph);
-    -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 18%);
-    mask-image:linear-gradient(to top,transparent 0%,#000 18%);   /* degradado inferior */
+    -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 14%);
+    mask-image:linear-gradient(to top,transparent 0%,#000 14%);   /* degradado inferior */
   }
 }
 
@@ -43,7 +44,7 @@
   .about h2{font-size:clamp(36px,10vw,44px)}
   .about__facts{flex-wrap:wrap;gap:14px 0}
   .about__photo{justify-content:center}
-  .about__photo img{height:min(420px,95vw)}
+  .about__photo img{height:min(560px,125vw)}
 }
 @media(max-width:480px){
   .about__facts{display:grid;gap:0}
