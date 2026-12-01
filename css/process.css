@@ -1,5 +1,5 @@
 /* Sección 3 · «Cómo trabajo». Solo la paleta: #160E07 · #331E12 · #69594D · #988874 · #B09D83 · #F5EFE6 (sin terracota).
-   Camino curvo en S + tipografía gigante, sin tarjetas ni cajas. El sendero, el punto luminoso y el encendido de pasos los mueve src/process/traveler.js. */
+   Camino curvo en S + tipografía gigante, sin tarjetas ni cajas. El sendero, el punto viajero y el encendido de pasos los mueve src/process/traveler.js. */
 
 .process{position:relative;background:#160E07;padding:clamp(96px,12vw,170px) clamp(20px,5vw,64px) clamp(96px,12vw,150px)}
 .process__head{display:grid;gap:18px;justify-items:center;text-align:center}
@@ -33,11 +33,15 @@
 
 .process__note{margin:clamp(48px,6vw,76px) auto 0;max-width:46ch;text-align:center;font:400 14px/1.5 var(--body);color:#988874}
 
-/* Punto luminoso: va DENTRO del SVG de la curva (lo coloca src/process/traveler.js con getPointAtLength).
-   Núcleo #F5EFE6 con resplandor #B09D83 y un aro que respira. */
-.timeline__core{fill:#F5EFE6;stroke:#B09D83;stroke-width:2.5;filter:drop-shadow(0 0 8px #B09D83) drop-shadow(0 0 18px rgba(176,157,131,.55))}
-.timeline__pulse{fill:none;stroke:#B09D83;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:dot-pulse 2.4s ease-out infinite}
-@keyframes dot-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+/* Punto viajero: ancla de tamaño 0 que se mueve por el documento; el círculo es ::before.
+   Sobre el mapa claro se agranda y lleva un aro espresso para que se vea bien. */
+.traveler{position:absolute;z-index:5;top:0;left:0;width:0;height:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.traveler::before,.traveler::after{content:"";position:absolute;border-radius:50%}
+.traveler::before{left:-11px;top:-11px;width:22px;height:22px;box-sizing:border-box;background:#F5EFE6;border:2.5px solid #B09D83;
+  filter:drop-shadow(0 0 10px rgba(176,157,131,.5));transition:transform .45s var(--e),box-shadow .45s ease}
+.traveler::after{left:-11px;top:-11px;width:22px;height:22px;border:1.5px solid #B09D83;animation:traveler-pulse 2.4s ease-out infinite}
+.traveler.on-map::before{transform:scale(1.5);box-shadow:0 0 0 3px #160E07,0 0 0 11px rgba(22,14,7,.16),0 6px 18px rgba(22,14,7,.35)}
+@keyframes traveler-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
 
 @media(max-width:767px){
   .process{padding-inline:20px}
@@ -47,4 +51,4 @@
   .step h3{font-size:28px}
   .step p{font-size:16px}
 }
-@media(prefers-reduced-motion:reduce){.step__num,.step h3,.step p,.step__node{transition:none}.timeline__pulse{animation:none}}
+@media(prefers-reduced-motion:reduce){.step__num,.step h3,.step p,.step__node,.traveler::before{transition:none}.traveler::after{animation:none}}

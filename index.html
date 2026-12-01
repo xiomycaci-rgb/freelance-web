@@ -26,7 +26,6 @@
 <link rel="stylesheet" href="css/process.css">
 <link rel="stylesheet" href="css/about.css">
 <link rel="stylesheet" href="css/closing.css">
-<link rel="stylesheet" href="css/journey.css">
 </head>
 <body>
 
@@ -92,7 +91,7 @@
 </section>
 
 <!-- ============ SECCIÓN 3 · CÓMO TRABAJO (camino curvo en S) ============
-     El punto luminoso (src/process/traveler.js) va dentro de la curva y la rellena según el scroll. -->
+     El «punto viajero» (src/process/traveler.js) baja por la ruta del mapa y rellena la línea. -->
 <section id="proceso" class="process" aria-labelledby="proceso-h">
   <header class="process__head">
     <p class="eyebrow">Mi proceso</p>
@@ -101,7 +100,7 @@
 
   <div class="timeline">
     <!-- Sendero en S: lo dibuja src/process/traveler.js a partir de la posición de cada paso -->
-    <svg class="timeline__path" aria-hidden="true" focusable="false"><path class="timeline__base"/><path class="timeline__fill"/><g class="timeline__dot"><circle class="timeline__pulse" r="10"/><circle class="timeline__core" r="9"/></g></svg>
+    <svg class="timeline__path" aria-hidden="true" focusable="false"><path class="timeline__base"/><path class="timeline__fill"/></svg>
     <ol class="steps">
       <li class="step step--l">
         <span class="step__node" aria-hidden="true"></span>

@@ -95,7 +95,7 @@ function computeView(a, C) {
 }
 
 /* ── Inicio ────────────────────────────────────────────────────────────────── */
-export function initRouteMap(root, { autoplay = true } = {}) {
+export function initRouteMap(root) {
   const section = root.closest('section');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const positions = CITIES.map(place);
@@ -145,7 +145,7 @@ export function initRouteMap(root, { autoplay = true } = {}) {
     if (!ready && q >= 0.9) { ready = true; section.classList.add('is-ready'); }   // etiquetas de países
   }
 
-  /* Ruta punteada: se dibuja sola (≈1.8 s) en cuanto el mapa asoma en pantalla (10 %).
+  /* Ruta punteada: se dibuja sola (≈2.6 s) en cuanto el mapa entra en pantalla.
      Cada pin aparece cuando la línea llega a su ciudad. */
   const cum = positions.map((_, i) => positions.slice(1, i + 1).reduce((a, p, k) => a + Math.hypot(p.x - positions[k].x, p.y - positions[k].y), 0));
   const marks = cum.map((d) => (cum[cum.length - 1] ? d / cum[cum.length - 1] : 0));
@@ -156,7 +156,7 @@ export function initRouteMap(root, { autoplay = true } = {}) {
   let routeStarted = false;
   function playRoute() {
     if (routeStarted) return; routeStarted = true;
-    const t0 = performance.now(), D = 1800;
+    const t0 = performance.now(), D = 2600;
     (function step(now) {
       const t = clamp((now - t0) / D);
       setRoute(ease(t));
@@ -178,8 +178,7 @@ export function initRouteMap(root, { autoplay = true } = {}) {
   if (reduce) { section.classList.add('no-anim', 'is-ready'); setProgress(1); routeStarted = true; setRoute(1); }
   else {
     addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
-    /* Con el punto viajero (src/journey/dot.js) la ruta la dibuja el propio punto; sin él, se dibuja sola al asomar el mapa */
-    if (autoplay) new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { playRoute(); io.disconnect(); } }, { threshold: 0.1 }).observe(section);
+    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { playRoute(); io.disconnect(); } }, { threshold: 0.4 }).observe(section);
   }
 
   /* Clic en un pin → ventana (conquistado) o tarjeta (por conquistar) */
@@ -188,18 +187,4 @@ export function initRouteMap(root, { autoplay = true } = {}) {
     const city = btn && CITIES.find((c) => c.id === btn.dataset.city);
     if (city) (city.projects.length ? openProjects : openProspect)(city, btn);
   });
-
-  /* API para el punto viajero: dibuja la ruta hasta `t` (0→1) y da la posición de la línea en pantalla */
-  const line = svg.querySelector('.route-line');
-  return {
-    svg, line, marks,
-    setRoute(t) { routeStarted = true; setRoute(t); },
-    playRoute,
-    pointAt(t) {                                   // posición (px de ventana) del punto de la ruta en el tramo t (0→1)
-      const m = svg.getScreenCTM(); if (!m) return null;
-      const pt = line.getPointAtLength(clamp(t) * line.getTotalLength());
-      const q = new DOMPoint(pt.x, pt.y).matrixTransform(m);
-      return { x: q.x, y: q.y };
-    },
-  };
 }

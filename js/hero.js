@@ -1,7 +1,6 @@
 /* Hero · profundidad editorial. Solo mejora: el hero se ve completo sin este archivo.
    - Scroll: capas a distinta velocidad + el hero se desvanece hacia el Mapa Báltico (--p).
    - Ratón (solo puntero fino): paralaje muy suave entre capas (--mx / --my).
-   - Sin encaje automático: el scroll es 100 % libre (solo el position:sticky suave del hero, sin scroll-snap ni scrollTo).
    - prefers-reduced-motion: sin paralaje de ratón ni movimiento de scroll; solo el desvanecido. */
 (function () {
   "use strict";
@@ -27,6 +26,24 @@
   addEventListener("resize", onScroll);
   update();
 
+
+  /* ---- encaje suave hero ↔ mapa ----
+     Cuando el scroll se detiene a medio camino, el mapa se asienta como bloque completo
+     (hacia abajo) o vuelve al hero (hacia arriba). Fuera de ese tramo el scroll es libre,
+     así que nunca «atrapa» la rueda como haría scroll-snap-type. Se desactiva con movimiento reducido. */
+  var last = scrollY, dir = 0, snapT = 0, touching = false;
+  function settle() {
+    if (reduce.matches || touching || document.documentElement.classList.contains("modal-open") || !card) return;
+    var mapY = Math.round(scrollY + card.getBoundingClientRect().top - 20);
+    if (scrollY < 6 || scrollY > mapY - 3) return;
+    scrollTo({ top: dir > 0 ? mapY : 0, behavior: "smooth" });
+  }
+  addEventListener("scroll", function () {
+    if (scrollY !== last) dir = scrollY > last ? 1 : -1;
+    last = scrollY; clearTimeout(snapT); snapT = setTimeout(settle, 140);
+  }, { passive: true });
+  addEventListener("touchstart", function () { touching = true; clearTimeout(snapT); }, { passive: true });
+  addEventListener("touchend", function () { touching = false; clearTimeout(snapT); snapT = setTimeout(settle, 220); }, { passive: true });
 
   /* ---- ratón → --mx / --my (con suavizado) ---- */
   var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
