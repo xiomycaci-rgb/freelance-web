@@ -25,7 +25,7 @@
 /* Escritorio: foto grande pegada al borde izquierdo e inferior y texto centrado en el espacio que queda a su derecha.
    --ph = altura de la foto (ancho = 0.687 × alto). */
 @media(min-width:861px){
-  .about{--ph:clamp(520px,56vw,820px)}
+  .about{--ph:clamp(360px,34vw,440px)}
   .about__inner{display:flex;align-items:center;justify-content:center;max-width:none;margin:0;
     min-height:calc(var(--ph) - 24px);padding-left:calc(var(--ph) * .687)}
   .about__copy{width:100%;max-width:600px;margin:0 clamp(20px,4vw,64px);padding:0 0 clamp(24px,5vw,72px)}

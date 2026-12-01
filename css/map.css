@@ -13,7 +13,7 @@
 .route__nojs{position:absolute;left:44px;bottom:28px;font-size:14px;color:var(--route)}
 
 /* ---- Título flotante (arriba a la izquierda, sobre el mar libre) ---- */
-.route__title{position:absolute;z-index:4;top:40px;left:44px;max-width:min(400px,42%);pointer-events:none}
+.route__title{position:absolute;z-index:4;top:56px;left:44px;max-width:min(400px,42%);pointer-events:none}
 .route__title::before{                             /* velo marfil suave: el texto se lee aunque pase sobre tierra vecina */
   content:"";position:absolute;z-index:-1;inset:-44px -90px -50px -60px;
   background:radial-gradient(closest-side,rgba(245,239,230,.96) 0%,rgba(245,239,230,.82) 55%,rgba(245,239,230,0) 100%);

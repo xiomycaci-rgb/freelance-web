@@ -1,0 +1,73 @@
+/* Secciones finales: 5 · Preguntas frecuentes · 6 · Cierre «Quiero mi web» · Footer editorial.
+   Solo la paleta: #160E07 · #331E12 · #69594D · #988874 · #B09D83 · #F5EFE6. */
+
+/* ---------- 5 · FAQ: 2 columnas 35 / 65, sin cajas ---------- */
+.faq{position:relative;background:#160E07;border-top:1px solid #331E12;padding:clamp(88px,11vw,160px) clamp(20px,5vw,64px)}
+.faq__inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:35% 1fr;gap:clamp(40px,6vw,96px);align-items:start}
+.faq__intro{position:sticky;top:112px}
+.faq .eyebrow{color:#988874;margin-bottom:20px}
+.faq h2{font:600 clamp(36px,4.6vw,62px)/1.02 var(--sans);letter-spacing:-.04em;color:#F5EFE6}
+.faq h2 em{font:italic 400 1.08em/.9 var(--serif);letter-spacing:-.01em;color:#B09D83;padding-right:.04em}
+.faq__lead{margin-top:24px;max-width:34ch;font:400 clamp(16px,1.3vw,18px)/1.65 var(--body);color:#F5EFE6;opacity:.82}
+
+.faq__list{border-top:1px solid #331E12}
+.faq__item{border-bottom:1px solid #331E12}
+.faq__item h3{font:inherit}
+.faq__q{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(14px,2vw,28px);padding:clamp(22px,2.6vw,32px) 0;cursor:pointer;color:#F5EFE6}
+.faq__q:focus-visible{outline:2px solid #F5EFE6;outline-offset:4px;border-radius:4px}
+.faq__n{display:inline-block;min-width:2.2ch;font:500 13px/1 var(--body);letter-spacing:.14em;color:#988874;font-variant-numeric:tabular-nums;transition:color .3s}
+.faq__t{font:500 clamp(17px,1.6vw,21px)/1.35 var(--sans);letter-spacing:-.015em;transition:color .3s}
+.faq__q:hover .faq__t,.faq__item.is-open .faq__t{color:#F5EFE6}
+.faq__q:hover .faq__n,.faq__item.is-open .faq__n{color:#B09D83}
+/* símbolo + (dos barras) que gira al abrir */
+.faq__i{position:relative;width:20px;height:20px;flex:none;transition:transform .45s cubic-bezier(.65,0,.2,1)}
+.faq__i::before,.faq__i::after{content:"";position:absolute;left:50%;top:50%;background:#B09D83;border-radius:1px}
+.faq__i::before{width:18px;height:2px;margin:-1px 0 0 -9px}
+.faq__i::after{width:2px;height:18px;margin:-9px 0 0 -1px}
+.faq__item.is-open .faq__i{transform:rotate(135deg)}
+/* respuesta: se despliega suave */
+.faq__a{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.65,0,.2,1),opacity .35s ease}
+.faq__a>div{overflow:hidden;min-height:0}
+.faq__a p{padding:0 clamp(40px,5vw,60px) clamp(24px,2.8vw,34px) clamp(34px,4.4vw,52px);max-width:62ch;font:400 clamp(16px,1.25vw,18px)/1.7 var(--body);color:#F5EFE6;opacity:.82}
+.faq__item.is-open .faq__a{grid-template-rows:1fr;opacity:1}
+html:not(.js) .faq__a{grid-template-rows:1fr;opacity:1}          /* sin JS: todo legible */
+html:not(.js) .faq__i{display:none}
+
+/* ---------- 6 · Cierre «Quiero mi web» (sin formulario) ---------- */
+.cta{background:#160E07;padding:clamp(24px,4vw,56px) clamp(20px,5vw,64px) clamp(88px,11vw,150px)}
+.cta__card{max-width:960px;margin:0 auto;text-align:center;background:#331E12;border:1px solid #69594D;border-radius:24px;padding:clamp(56px,8vw,108px) clamp(24px,6vw,88px)}
+.cta h2{font:600 clamp(30px,8.4vw,42px)/1.1 var(--sans);letter-spacing:-.035em;color:#F5EFE6;text-wrap:balance}
+.cta h2 em{font:italic 400 1.1em/.9 var(--serif);letter-spacing:-.01em;color:#B09D83}
+.cta__sub{margin:20px auto 0;max-width:40ch;font:400 clamp(16px,1.4vw,19px)/1.6 var(--body);color:#F5EFE6;opacity:.82}
+.cta__btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:36px;padding:18px 34px;border-radius:99px;background:#F5EFE6;color:#160E07;text-decoration:none;font:600 16px/1 var(--body);transition:transform .25s,background-color .25s,box-shadow .25s}
+.cta__btn .wa{fill:#160E07;flex:none}
+.cta__btn:hover{transform:translateY(-2px);background:#fff;box-shadow:0 14px 34px -12px rgba(0,0,0,.6)}
+.cta__alt{margin-top:26px;font:400 14px/1.5 var(--body);color:#B09D83}
+.cta__alt a{color:#B09D83;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.cta__alt a:hover{color:#F5EFE6}
+
+/* ---------- Footer editorial ---------- */
+.foot{background:#160E07;border-top:1px solid #331E12;padding:clamp(56px,7vw,96px) clamp(20px,5vw,64px) 28px}
+.foot__grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(36px,5vw,80px)}
+.foot__name{font:italic 400 clamp(52px,6vw,84px)/.9 var(--serif);letter-spacing:-.01em;color:#F5EFE6}
+.foot__role{margin-top:12px;font:500 12px/1.2 var(--body);letter-spacing:.18em;text-transform:uppercase;color:#988874}
+.foot__desc{margin-top:18px;max-width:34ch;font:400 15px/1.65 var(--body);color:#B09D83}
+.foot .eyebrow{color:#988874;margin-bottom:20px}
+.foot__col ul{list-style:none;padding:0;display:grid;gap:12px}
+.foot__col a{color:#B09D83;text-decoration:none;font:400 15px/1.4 var(--body);transition:color .25s}
+.foot__col a:hover{color:#F5EFE6}
+.foot__legal{max-width:1180px;margin:clamp(48px,6vw,80px) auto 0;padding-top:22px;border-top:1px solid #331E12;font:400 13px/1.4 var(--body);color:#988874}
+
+@media(max-width:860px){
+  .faq__inner{grid-template-columns:1fr;gap:44px}
+  .faq__intro{position:static}
+  .foot__grid{grid-template-columns:1fr 1fr}
+  .foot__sign{grid-column:1/-1}
+}
+@media(max-width:480px){
+  .foot__grid{grid-template-columns:1fr}
+  .cta__btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .faq__a,.faq__i,.cta__btn,.site-nav{transition:none}
+}

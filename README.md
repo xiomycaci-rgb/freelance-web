@@ -6,7 +6,7 @@ Web estática (HTML + CSS + JS, sin build). Sube la carpeta a GitHub → Vercel.
 `python3 -m http.server` y abre http://localhost:8000
 
 ## Estructura
-- `index.html` · hero + sección `#trabajos` (mapa) + marcadores `#proceso` / `#faq`
+- `index.html` · cabecera fija + hero + `#trabajos` (mapa) + `#proceso` + `#sobre-mi` + `#faq` + `#contacto` + footer
 - `css/styles.css` tokens, menú, botones · `css/hero.css` hero · `css/map.css` mapa claro + ventana emergente
 - `css/process.css` sección «Cómo trabajo» · `src/process/traveler.js` punto viajero y línea de tiempo
 - `css/about.css` sección «Sobre mí» · foto en `assets/img/xiomy-about.webp`
@@ -29,4 +29,9 @@ En `CITIES` de `src/data/projects.js`, dentro de `projects` de la ciudad: `id, n
 
 ## Pendiente
 - Cambiar `TUNUMERO` (WhatsApp) en `index.html` (2 sitios) y en `CONTACT.whatsapp` de `projects.js`.
-- Sustituir `#faq`; quitar `noindex` al publicar; autoalojar las fuentes.
+- Cambiar `hola@TUDOMINIO.com` (cierre `#contacto` y footer) por tu correo, y `TUNUMERO` en el footer/cierre.
+- Quitar `noindex` al publicar; autoalojar las fuentes.
+
+## Cabecera fija, FAQ, cierre y footer
+- La cabecera (`.site-nav`) está FUERA del hero a propósito: el hero usa `transform`/`filter` y rompería `position:fixed`. `js/site.js` le añade `.is-scrolled` (cristal oscuro) al hacer scroll.
+- `css/closing.css` · FAQ (acordeón, una abierta a la vez; sin JS se leen todas), cierre `#contacto` y footer. Las respuestas del FAQ también van como datos estructurados (JSON-LD) en `index.html`: si cambias un texto, cámbialo en los dos sitios.

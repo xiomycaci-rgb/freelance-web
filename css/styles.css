@@ -25,7 +25,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--hu);outline-offset:
 .eyebrow{font:500 12px/1.2 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--c4)}
 
 /* ---------- Cabecera ---------- */
-.site-nav{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:15px;padding:calc(22px + env(safe-area-inset-top)) clamp(20px,5vw,64px) 0}
+.site-nav{position:fixed;z-index:50;top:0;left:0;width:100%;height:calc(68px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:15px;
+  padding:env(safe-area-inset-top) calc(21px + clamp(20px,5vw,64px)) 0;                    /* mismo margen lateral que tenía dentro del hero */
+  background:transparent;border-bottom:1px solid transparent;
+  transition:background-color .35s ease,border-color .35s ease,-webkit-backdrop-filter .35s ease,backdrop-filter .35s ease}
+/* Al empezar a hacer scroll: cristal oscuro translúcido (se lee sobre las secciones oscuras y sobre el mapa claro) */
+.site-nav.is-scrolled{background:rgba(22,14,7,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(105,89,77,.35)}
 .site-nav a{text-decoration:none;color:var(--hu2)}
 .site-nav a:hover{color:var(--hu)}
 .brand{display:flex;align-items:center;gap:12px;color:var(--hu)!important;font-weight:500}
@@ -33,6 +38,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--hu);outline-offset:
 .xm{fill:var(--hu)}
 .dotl{fill:var(--hu);transform-box:fill-box;transform-origin:center;animation:bote 2.4s ease-in-out infinite}
 .links{display:flex;align-items:center;gap:clamp(18px,2.4vw,32px)}
+.links a.btn{margin-left:4px}
 @keyframes bote{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}58%{transform:translateY(0)}72%{transform:translateY(-4px)}86%{transform:translateY(0)}}
 
 /* Logo: se dibuja grande arriba y se acopla al menú (solo si hay movimiento permitido) */
@@ -57,6 +63,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--hu);outline-offset:
 .btn--sm{padding:10px 20px;font-size:14px;background:rgba(22,14,7,.45);border:1px solid var(--c3);color:var(--hu)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .btn--sm:hover{border-color:var(--hu)}
 
+section[id]:not(.route){scroll-margin-top:68px}
 @media(max-width:900px){.links a:not(.btn){display:none}}
 @media(max-width:480px){.brand span{display:none}}
 
