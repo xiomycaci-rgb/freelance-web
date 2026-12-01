@@ -5,7 +5,8 @@
   --sea:#F5EFE6;--land:#E2D6C5;--land-b:#988874;--nb:#ECE3D6;--nb-b:#C7B9A5;--ink:#160E07;--route:#69594D;
   position:relative;z-index:2;overflow:hidden;
   margin:20px;border-radius:24px;background:var(--sea);color:var(--ink);
-  height:max(82vh,46vw);height:max(82svh,46vw);min-height:520px;max-height:1100px;
+  height:calc(100vh - 40px);height:calc(100svh - 40px);min-height:560px;     /* ocupa la pantalla entera (menos el margen) */
+  scroll-margin-top:20px;
   box-shadow:0 -24px 60px rgba(0,0,0,.35);
 }
 .route__map,.map{position:absolute;inset:0}
@@ -46,7 +47,7 @@
 .pin::before{content:"";position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%}   /* zona táctil 48px */
 .pin--won{--s:36px}
 .pin--soon{--s:26px}
-.route.is-ready .pin{pointer-events:auto;animation:pin-in .7s var(--e) both;animation-delay:calc(var(--i) * .16s)}
+.pin.is-on{pointer-events:auto;animation:pin-in .6s var(--e) both}
 @keyframes pin-in{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
 .pin:focus-visible{outline:0}
 .pin:focus-visible .pin__dot{outline:2px solid var(--ink);outline-offset:5px}
@@ -138,11 +139,11 @@ html.modal-open body{padding-right:var(--sbw,0)}
 
 /* ---- Móvil / tablet vertical: título arriba, mapa debajo encuadrado en las 4 ciudades ---- */
 @media(max-width:860px){
-  .route{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
+  .route{height:auto;min-height:calc(100svh - 40px);display:flex;flex-direction:column}
   .route__title{position:relative;order:-1;top:auto;left:auto;max-width:none;padding:30px 22px 6px;pointer-events:auto}
   .route__title::before{display:none}
   .route h2{font-size:clamp(30px,9vw,44px)}
-  .route__map{position:relative;inset:auto;height:min(70svh,640px);min-height:420px}
+  .route__map{position:relative;inset:auto;flex:1;min-height:420px}
   .pin__label strong{font-size:14px}
   .pin--won{--s:34px}
   .map__label--country,.map__label--ctx{display:none}
@@ -154,7 +155,7 @@ html.modal-open body{padding-right:var(--sbw,0)}
 
 /* ---- Movimiento reducido: todo dibujado, sin latido ni barrido ---- */
 .route.no-anim .map__label,.route.no-anim .pin{transition:none!important;animation:none!important}
-.route.no-anim .pin{opacity:1}
+.route.no-anim .pin{opacity:1;pointer-events:auto}
 @media(prefers-reduced-motion:reduce){
   .pin--soon .pin__dot::after,.media--empty::after{animation:none}
   .pin__dot,.modal,.modal__dialog,.browser__view.is-in{transition:none;animation:none}

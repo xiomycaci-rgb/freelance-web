@@ -10,9 +10,9 @@
   display:flex;align-items:center;
   padding:96px clamp(20px,6vw,104px) 0;
   background:var(--c0);
-  transform:scale(calc(1 - var(--p,0) * .05));                      /* al bajar: 1 → 0.95 */
-  opacity:calc(1 - var(--p,0) * 1.15);                              /* y se desvanece hacia «La ruta de mis webs» */
-  will-change:transform,opacity;
+  transform:scale(calc(1 - var(--p,0) * .06));                      /* mientras el mapa sube: 1 → 0.94 */
+  filter:brightness(calc(1 - var(--p,0) * .6));                     /* y baja su brillo */
+  will-change:transform,filter;
 }
 
 /* ---- Capa 1 · fondo (z-index 1) ---- */

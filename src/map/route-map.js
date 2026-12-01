@@ -142,8 +142,26 @@ export function initRouteMap(root) {
       const start = 0.1 + i * 0.1, t = ease(clamp((q - start) / 0.5));
       part(el, t); el.style.fillOpacity = clamp((q - start - 0.12) / 0.4).toFixed(3);
     });
-    part(routeMask, ease(clamp((q - 0.6) / 0.38)));
-    if (!ready && q >= 0.9) { ready = true; section.classList.add('is-ready'); }
+    if (!ready && q >= 0.9) { ready = true; section.classList.add('is-ready'); }   // etiquetas de países
+  }
+
+  /* Ruta punteada: se dibuja sola (≈2.6 s) en cuanto el mapa entra en pantalla.
+     Cada pin aparece cuando la línea llega a su ciudad. */
+  const cum = positions.map((_, i) => positions.slice(1, i + 1).reduce((a, p, k) => a + Math.hypot(p.x - positions[k].x, p.y - positions[k].y), 0));
+  const marks = cum.map((d) => (cum[cum.length - 1] ? d / cum[cum.length - 1] : 0));
+  function setRoute(t) {
+    routeMask.style.strokeDashoffset = (1 - t).toFixed(4);
+    pins.forEach((el, i) => { if (t >= marks[i] * 0.92 && !el.classList.contains('is-on')) el.classList.add('is-on'); });
+  }
+  let routeStarted = false;
+  function playRoute() {
+    if (routeStarted) return; routeStarted = true;
+    const t0 = performance.now(), D = 2600;
+    (function step(now) {
+      const t = clamp((now - t0) / D);
+      setRoute(ease(t));
+      if (t < 1) requestAnimationFrame(step);
+    })(t0);
   }
   let ticking = false;
   function onScroll() {
@@ -157,8 +175,11 @@ export function initRouteMap(root) {
 
   layout();
   new ResizeObserver(layout).observe(map);
-  if (reduce) { section.classList.add('no-anim', 'is-ready'); setProgress(1); }
-  else { addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll(); }
+  if (reduce) { section.classList.add('no-anim', 'is-ready'); setProgress(1); routeStarted = true; setRoute(1); }
+  else {
+    addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { playRoute(); io.disconnect(); } }, { threshold: 0.4 }).observe(section);
+  }
 
   /* Clic en un pin → ventana (conquistado) o tarjeta (por conquistar) */
   map.addEventListener('click', (e) => {
