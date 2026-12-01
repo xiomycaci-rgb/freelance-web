@@ -87,7 +87,7 @@ export const CITIES = [
         category: 'Enoteca · Vilna',
         description: 'Web para un wine bar y tienda de vinos chilenos en el casco antiguo de Vilna.',
         video:'/projects/vineria-chile.mp4', // ej.: '/projects/vineria-chile.mp4' 
-        poster: null,
+        poster:'/projectsvineria-chile.png',
         url: '',
       },
     ],
