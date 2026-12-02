@@ -75,6 +75,7 @@
 
 <!-- ============ SECCIÓN 2 · LA RUTA DE MIS WEBS (mapa panorámico claro) ============
      Todo el contenido del mapa sale de src/data/projects.js -->
+<div class="route-track" id="route-track">
 <section id="trabajos" class="route" aria-labelledby="route-h">
   <div class="route__map" id="route-map">
     <noscript><p class="route__nojs">Proyectos: Peruvian Terminal (Tallin); Tiki Taka, La Pepa y Vinería de Chile (Vilna).</p></noscript>
@@ -89,6 +90,8 @@
     </ul>
   </div>
 </section>
+<div class="route-pin" aria-hidden="true"></div>
+</div><!-- /route-track: pista de scroll en la que el mapa se queda fijo mientras el punto recorre la ruta -->
 
 <!-- ============ SECCIÓN 3 · CÓMO TRABAJO (camino curvo en S) ============
      El punto viajero (src/process/traveler.js) nace en el logo, baja al mapa, recorre la ruta y sigue por la curva. -->

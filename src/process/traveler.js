@@ -13,7 +13,8 @@ const READ = 0.5;                 // altura de la pantalla (0-1) donde «se lee�
 export function initTraveler() {
   const route = document.querySelector('.route-line');
   const svg = route && route.ownerSVGElement;
-  const mapSec = document.getElementById('trabajos');
+  const mapSec = document.getElementById('route-track');   // pista de scroll: el mapa va fijo dentro de ella
+  const mapCard = document.getElementById('trabajos');
   const timeline = document.querySelector('.timeline');
   const pathSvg = document.querySelector('.timeline__path');
   const base = document.querySelector('.timeline__base');
@@ -78,12 +79,12 @@ export function initTraveler() {
   function frame() {
     ticking = false;
     const sy = scrollY, vh = innerHeight, vw = document.documentElement.clientWidth;
-    const mr = mapSec.getBoundingClientRect(), mapTop = mr.top + sy, mapBottom = mapTop + mr.height;
+    const mr = mapSec.getBoundingClientRect(), mapTop = mr.top + sy, mapBottom = mapTop + mr.height, pin = mr.height - mapCard.offsetHeight;
     const tr = timeline.getBoundingClientRect(), tTop = tr.top + sy, tLeft = tr.left + scrollX;
     const start = fill.getPointAtLength(0), end = fill.getPointAtLength(LEN);
 
     const S0 = mapTop - 20;                       // mapa asentado en pantalla
-    const S1 = S0 + mr.height * 0.5;              // el punto llega a Varsovia
+    const S1 = S0 + pin;                          // mientras el mapa está fijo, el punto llega a Varsovia
     const S2 = Math.max(S1 + 80, tTop - vh * READ);   // …y baja hasta el inicio del sendero
     let x, y, o = 1, k = 1, drawn = 0;
 

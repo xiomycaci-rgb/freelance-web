@@ -3,12 +3,14 @@
 
 .route{
   --sea:#F5EFE6;--land:#E2D6C5;--land-b:#988874;--nb:#ECE3D6;--nb-b:#C7B9A5;--ink:#160E07;--route:#69594D;
-  position:relative;z-index:2;overflow:hidden;
-  margin:20px;border-radius:24px;background:var(--sea);color:var(--ink);
+  position:sticky;top:20px;z-index:2;overflow:hidden;           /* se queda fijo mientras el punto recorre la ruta (ver .route-track) */
+  margin:0;border-radius:24px;background:var(--sea);color:var(--ink);
   height:calc(100vh - 40px);height:calc(100svh - 40px);min-height:560px;     /* ocupa la pantalla entera (menos el margen) */
   scroll-margin-top:20px;
   box-shadow:0 -24px 60px rgba(0,0,0,.35);
 }
+.route-track{position:relative;z-index:2;margin:20px}
+.route-pin{height:85vh;height:85svh}   /* esta altura es lo que dura el mapa fijo mientras baja el punto: cámbiala para más/menos recorrido */
 .route__map,.map{position:absolute;inset:0}
 .route__nojs{position:absolute;left:44px;bottom:28px;font-size:14px;color:var(--route)}
 
