@@ -17,8 +17,8 @@
    name      nombre que se ve en la pestaña             'Vinería de Chile'
    category  categoría · ciudad                         'Enoteca · Vilna'
    description  una o dos frases que se ven en la ventana  'Web para…'
-   video     ruta en projects/ o null            '/projects/vineria-chile.mp4'
-   poster    imagen en projects/ o null          '/projects/vineria-chile.jpg'
+   video     ruta en projects/ (sin / delante) o null 'projects/vineria-chile.mp4'
+   poster    imagen en projects/ o null          'projects/vineria-chile.jpg'
    url       web publicada, o '' para ocultar el enlace 'https://...'
    ============================================================================ */
 
@@ -86,8 +86,8 @@ export const CITIES = [
         name: 'Vinería de Chile',
         category: 'Enoteca · Vilna',
         description: 'Web para un wine bar y tienda de vinos chilenos en el casco antiguo de Vilna.',
-        video: null, // ej.: '/projects/vineria-chile.mp4'
-        poster: null,
+        video: 'projects/vineria-de-chile.mp4',
+        poster: 'projects/vineria-de-chile.jpg',
         url: '',
       },
     ],
