@@ -60,6 +60,7 @@ export function initTraveler() {
   dot.setAttribute('aria-hidden', 'true');
   document.body.appendChild(dot);
   const RLEN = route.getTotalLength();
+  const trail = svg.querySelector('.trail-mask');   // tramo ya recorrido del mapa: se oscurece detrás del punto
 
   /* punto de la ruta del mapa (fracción 0-1) en coordenadas de pantalla */
   function routePoint(f) {
@@ -103,6 +104,7 @@ export function initTraveler() {
       const l = lengthAtY(ly), p = fill.getPointAtLength(l);
       x = tLeft + p.x; y = tTop + p.y; drawn = l;
     }
+    if (trail) trail.style.strokeDashoffset = (1 - (sy < S0 ? 0 : sy <= S1 ? (sy - S0) / (S1 - S0) : 1)).toFixed(4);
     dot.style.opacity = ready ? o : 0;
     dot.style.setProperty('--k', k.toFixed(3));
     dot.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;

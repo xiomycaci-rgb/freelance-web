@@ -52,10 +52,13 @@ function buildMap(routeD) {
   const labelsX = CONTEXT_LABELS.map(([t, lon, lat]) => `<span class="map__label map__label--ctx" data-lonlat="${lon},${lat}">${t}</span>`).join('');
   return `<svg class="map__svg" viewBox="0 0 ${VIEWBOX.width} ${VIEWBOX.height}" role="img" aria-label="Mapa del Mar Báltico con Estonia, Letonia, Lituania y Polonia, y las ciudades donde he diseñado webs">
       <defs><mask id="route-reveal" maskUnits="userSpaceOnUse" x="${BOUNDS.x0}" y="${BOUNDS.y0}" width="${BOUNDS.x1 - BOUNDS.x0}" height="${BOUNDS.y1 - BOUNDS.y0}">
-        <path class="route-mask" pathLength="1" d="${routeD}"/></mask></defs>
+        <path class="route-mask" pathLength="1" d="${routeD}"/></mask>
+        <mask id="route-trail" maskUnits="userSpaceOnUse" x="${BOUNDS.x0}" y="${BOUNDS.y0}" width="${BOUNDS.x1 - BOUNDS.x0}" height="${BOUNDS.y1 - BOUNDS.y0}"><path class="trail-mask" pathLength="1" d="${routeD}"/></mask></defs>
       <path class="map-neigh" pathLength="1" d="${NEIGHBORS}"/>
       <g>${countries}</g>
       <path class="route-line" d="${routeD}" mask="url(#route-reveal)"/>
+      <path class="route-glow" d="${routeD}" mask="url(#route-trail)"/>
+      <path class="route-line route-line--done" d="${routeD}" mask="url(#route-trail)"/>
     </svg>
     ${labelsC}${labelsX}
     <span class="map__label map__label--sea" data-lonlat="${SEA_LABEL.join(',')}">Mar Báltico</span>

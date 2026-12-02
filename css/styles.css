@@ -66,6 +66,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--hu);outline-offset:
 section[id]:not(.route){scroll-margin-top:68px}
 @media(max-width:900px){.links a:not(.btn){display:none}}
 @media(max-width:480px){.brand span{display:none}}
+/* Móvil: logo y botón del menú bajan unos px para quedar DENTRO del marco (antes pisaban su línea superior) */
+@media(max-width:767px){.site-nav{height:calc(84px + env(safe-area-inset-top));padding-top:calc(env(safe-area-inset-top) + 20px);padding-left:calc(21px + clamp(20px,5vw,64px) + 8px);padding-right:calc(21px + clamp(20px,5vw,64px) + 6px)}}
 
 /* ---------- Marcadores de posición (proceso, FAQ) ---------- */
 .soon{padding:clamp(72px,10vw,140px) clamp(20px,5vw,64px);background:var(--c0);display:grid;gap:14px;align-content:center;justify-items:start;border-top:1px solid rgba(152,136,116,.2)}
