@@ -35,12 +35,12 @@
 
 /* Punto viajero: ancla de tamaño 0 que se mueve por el documento; el círculo es ::before.
    Sobre el mapa claro se agranda y lleva un aro espresso para que se vea bien. */
-.traveler{position:absolute;z-index:5;top:0;left:0;width:0;height:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.traveler{position:absolute;z-index:60;top:0;left:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .5s ease;will-change:transform,opacity}
 .traveler::before,.traveler::after{content:"";position:absolute;border-radius:50%}
 .traveler::before{left:-11px;top:-11px;width:22px;height:22px;box-sizing:border-box;background:#F5EFE6;border:2.5px solid #B09D83;
-  filter:drop-shadow(0 0 10px rgba(176,157,131,.5));transition:transform .45s var(--e),box-shadow .45s ease}
+  filter:drop-shadow(0 0 10px rgba(176,157,131,.5));transform:scale(var(--k,1));transition:transform .45s var(--e),box-shadow .45s ease}
 .traveler::after{left:-11px;top:-11px;width:22px;height:22px;border:1.5px solid #B09D83;animation:traveler-pulse 2.4s ease-out infinite}
-.traveler.on-map::before{transform:scale(1.5);box-shadow:0 0 0 3px #160E07,0 0 0 11px rgba(22,14,7,.16),0 6px 18px rgba(22,14,7,.35)}
+.traveler.on-map::before{transform:scale(calc(1.5 * var(--k,1)));box-shadow:0 0 0 3px #160E07,0 0 0 11px rgba(22,14,7,.16),0 6px 18px rgba(22,14,7,.35)}
 @keyframes traveler-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
 
 @media(max-width:767px){

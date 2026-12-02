@@ -1,5 +1,6 @@
 /* Punto viajero + camino curvo en S de «Cómo trabajo».
-   1) El punto recorre la ruta punteada del mapa mientras el usuario baja el scroll.
+   0) El punto NACE en el logo (el punto del «XM.») en cuanto termina de dibujarse y baja hasta Tallin mientras el mapa se asienta.
+   1) Recorre la ruta punteada del mapa mientras el usuario baja el scroll.
    2) Al llegar al borde inferior del mapa desciende (con una curva suave) hasta el inicio del sendero.
    3) Después sigue exactamente las curvas del sendero (que se rellena en crema piedra) y enciende cada paso al tocar su nodo.
    El sendero se calcula a partir de la posición real de los pasos, así que se adapta a cualquier ancho.
@@ -51,6 +52,9 @@ export function initTraveler() {
   if (reduce) { layout(); steps.forEach((s) => s.classList.add('is-lit')); addEventListener('resize', layout); return; }
   fill.style.strokeDashoffset = 1e6;
 
+  const logoDot = document.querySelector('.brand .dotl');
+  let ready = false;                            // el punto aparece cuando el logo termina de dibujarse (no antes)
+  setTimeout(() => { ready = true; frame(); }, 2100);
   const dot = document.createElement('div');
   dot.className = 'traveler';
   dot.setAttribute('aria-hidden', 'true');
@@ -80,13 +84,15 @@ export function initTraveler() {
     const S0 = mapTop - 20;                       // mapa asentado en pantalla
     const S1 = S0 + mr.height * 0.5;              // el punto llega a Varsovia
     const S2 = Math.max(S1 + 80, tTop - vh * READ);   // …y baja hasta el inicio del sendero
-    let x, y, o = 1, drawn = 0;
+    let x, y, o = 1, k = 1, drawn = 0;
 
-    if (sy < S0) {
-      const p = routePoint(0); x = p.x; y = p.y + sy; o = 0;
+    if (sy < S0) {                                 // 0 · del logo al inicio de la ruta (Tallin)
+      const t = ease(clamp(sy / S0)), p = routePoint(0), lr = logoDot ? logoDot.getBoundingClientRect() : { left: 40, top: 30, width: 0, height: 0 };
+      const lx = lr.left + lr.width / 2, ly = lr.top + lr.height / 2;
+      x = lerp(lx, p.x, t); y = lerp(ly, p.y, t) + sy; k = lerp(0.22, 1, t);
     } else if (sy <= S1) {
       const f = (sy - S0) / (S1 - S0), p = routePoint(f);
-      x = p.x; y = p.y + sy; o = clamp(f / 0.07);
+      x = p.x; y = p.y + sy;
     } else if (sy < S2) {
       const t = (sy - S1) / (S2 - S1), p = routePoint(1);
       const bend = vw > 767 ? -Math.min(vw * 0.2, 280) : 0;         // rodea el titular «Cómo trabajo»
@@ -97,7 +103,8 @@ export function initTraveler() {
       const l = lengthAtY(ly), p = fill.getPointAtLength(l);
       x = tLeft + p.x; y = tTop + p.y; drawn = l;
     }
-    dot.style.opacity = o;
+    dot.style.opacity = ready ? o : 0;
+    dot.style.setProperty('--k', k.toFixed(3));
     dot.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
     dot.classList.toggle('on-map', y < mapBottom);
     fill.style.strokeDashoffset = (LEN - drawn).toFixed(1);

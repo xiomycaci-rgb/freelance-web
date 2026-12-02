@@ -145,7 +145,7 @@ export function initRouteMap(root) {
     if (!ready && q >= 0.9) { ready = true; section.classList.add('is-ready'); }   // etiquetas de países
   }
 
-  /* Ruta punteada: se dibuja sola (≈2.6 s) en cuanto el mapa entra en pantalla.
+  /* Ruta punteada: se dibuja sola (≈1.8 s) en cuanto el mapa asoma en pantalla (10 %).
      Cada pin aparece cuando la línea llega a su ciudad. */
   const cum = positions.map((_, i) => positions.slice(1, i + 1).reduce((a, p, k) => a + Math.hypot(p.x - positions[k].x, p.y - positions[k].y), 0));
   const marks = cum.map((d) => (cum[cum.length - 1] ? d / cum[cum.length - 1] : 0));
@@ -156,7 +156,7 @@ export function initRouteMap(root) {
   let routeStarted = false;
   function playRoute() {
     if (routeStarted) return; routeStarted = true;
-    const t0 = performance.now(), D = 2600;
+    const t0 = performance.now(), D = 1800;
     (function step(now) {
       const t = clamp((now - t0) / D);
       setRoute(ease(t));
@@ -178,7 +178,7 @@ export function initRouteMap(root) {
   if (reduce) { section.classList.add('no-anim', 'is-ready'); setProgress(1); routeStarted = true; setRoute(1); }
   else {
     addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
-    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { playRoute(); io.disconnect(); } }, { threshold: 0.4 }).observe(section);
+    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { playRoute(); io.disconnect(); } }, { threshold: 0.1 }).observe(section);
   }
 
   /* Clic en un pin → ventana (conquistado) o tarjeta (por conquistar) */
