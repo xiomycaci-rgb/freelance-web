@@ -1,53 +1,31 @@
 /* Sección 4 · «Sobre mí». Solo la paleta: #160E07 · #331E12 · #69594D · #988874 · #B09D83 · #F5EFE6.
-   2 columnas (58 / 42) sin cajas; el recorte se apoya al ras del borde inferior de la sección. */
+   Bloque compacto y centrado (máx. 880px): retrato de 250px a la izquierda + texto a la derecha; en móvil, foto arriba y texto debajo. */
 
-.about{position:relative;min-height:600px;background:#160E07;padding:clamp(88px,10vw,150px) clamp(20px,5vw,64px) 0;overflow:hidden;border-top:1px solid #331E12}
-.about__inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:58% 42%;align-items:end}
+.about{position:relative;background:#160E07;padding:clamp(88px,10vw,140px) clamp(20px,5vw,64px);overflow:hidden;border-top:1px solid #331E12}
+.about__inner{max-width:880px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:48px}
 
-.about__copy{align-self:center;padding:0 clamp(16px,3vw,48px) clamp(72px,9vw,130px) 0}
+.about__photo{flex:0 0 250px;width:250px;aspect-ratio:4/5;border-radius:20px;border:1px solid #69594D;overflow:hidden;line-height:0}
+.about__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;filter:sepia(.08) contrast(1.03)}   /* calidez sutil: el fondo claro armoniza con el crema */
+
+.about__copy{flex:1 1 0;min-width:0}
 .about .eyebrow{color:#988874;margin-bottom:20px}
 .about h2{font:600 44px/1.05 var(--sans);letter-spacing:-.035em;color:#F5EFE6}
 .about h2 em{font:italic 400 1.1em/.9 var(--serif);letter-spacing:-.01em;color:#B09D83}
 .about__text{margin-top:26px;max-width:52ch;font:400 clamp(16px,1.35vw,19px)/1.65 var(--body);color:#F5EFE6;opacity:.82}
 
-.about__facts{margin:44px 0 0;padding:0;list-style:none;display:flex;max-width:520px}
+.about__facts{margin:40px 0 0;padding:0;list-style:none;display:flex;max-width:520px}
 .about__facts li{flex:1;padding:2px 18px;border-left:1px solid #331E12;font:500 14px/1.35 var(--body);color:#B09D83}
 .about__facts li:first-child{padding-left:0;border-left:0}
 
-.about__photo{position:relative;align-self:end;display:flex;justify-content:center;line-height:0}
-.about__photo::before{                              /* resplandor radial muy suave detrás de la silueta */
-  content:"";position:absolute;left:50%;bottom:0;width:130%;aspect-ratio:1;transform:translate(-50%,28%);
-  background:radial-gradient(closest-side,rgba(51,30,18,.95) 0%,rgba(51,30,18,.55) 45%,rgba(51,30,18,0) 100%);
-}
-.about__photo img{position:relative;display:block;height:480px;width:auto;max-width:100%;object-fit:contain;object-position:bottom;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}   /* el recorte original acaba en seco a la izquierda: se difumina */
-
-/* Escritorio: foto grande pegada al borde izquierdo e inferior y texto centrado en el espacio que queda a su derecha.
-   --ph = altura de la foto (ancho = 0.687 × alto). */
-@media(min-width:861px){
-  .about{--ph:clamp(440px,42vw,620px)}
-  .about__inner{display:flex;align-items:center;justify-content:center;max-width:none;margin:0;
-    min-height:calc(var(--ph) - 24px);padding-left:calc(var(--ph) * .687)}
-  .about__copy{width:100%;max-width:600px;margin:0 clamp(20px,4vw,64px);padding:0 0 clamp(24px,5vw,72px)}
-  .about__photo{position:absolute;left:0;bottom:0;align-self:auto}
-  .about__photo img{
-    height:var(--ph);
-    -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 14%);
-    mask-image:linear-gradient(to top,transparent 0%,#000 14%);   /* degradado inferior */
-  }
-}
-
-@media(max-width:860px){
-  .about{padding-top:clamp(72px,14vw,110px)}
-  .about__inner{grid-template-columns:1fr}
-  .about__copy{padding:0 0 48px}
+/* Móvil / tablet vertical: foto centrada arriba y texto debajo */
+@media(max-width:760px){
+  .about__inner{flex-direction:column;gap:36px;text-align:center}
+  .about__photo{flex:none;width:min(250px,64vw)}
   .about h2{font-size:clamp(36px,10vw,44px)}
-  .about__facts{flex-wrap:wrap;gap:14px 0}
-  .about__photo{justify-content:center}
-  .about__photo img{height:min(560px,125vw)}
+  .about__text{margin-inline:auto}
+  .about__facts{margin-inline:auto;flex-wrap:wrap;gap:14px 0;text-align:left}
 }
 @media(max-width:480px){
   .about__facts{display:grid;gap:0}
   .about__facts li,.about__facts li:first-child{padding:12px 0;border-left:0;border-top:1px solid #331E12}
-  .about__facts li:first-child{border-top:1px solid #331E12}
 }

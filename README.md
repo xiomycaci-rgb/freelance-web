@@ -9,7 +9,7 @@ Web estática (HTML + CSS + JS, sin build). Sube la carpeta a GitHub → Vercel.
 - `index.html` · cabecera fija + apertura (hero + manifiesto) + `#trabajos` (mapa) + `#proceso` + `#sobre-mi` + `#faq` + `#contacto` + footer
 - `css/styles.css` tokens, menú, botones · `css/opening.css` apertura · `css/map.css` mapa claro + ventana emergente
 - `css/process.css` sección «Cómo trabajo» · `src/process/traveler.js` punto viajero y línea de tiempo
-- `css/about.css` sección «Sobre mí» · foto en `assets/img/xiomy-about.webp`
+- `css/about.css` sección «Sobre mí» · foto en `assets/img/xiomy-about.jpg`
 - `js/opening.js` animación de la apertura ligada al scroll · `src/main.js` arranca mapa y punto viajero
 - `src/data/projects.js` **aquí se añaden ciudades y proyectos** (contadores, pins y ruta salen solos)
 - `src/map/europe.js` geometría del mapa (generada con `tools/build-europe-map.mjs`) · `route-map.js` · `modal.js`
