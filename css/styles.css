@@ -1,5 +1,5 @@
 /* Xiomy | Web Designer · estilos globales (tokens, base, cabecera, botones, secciones).
-   El hero vive en css/hero.css */
+   La apertura (hero + manifiesto) vive en css/opening.css */
 
 /* ---------- Paleta oficial ---------- */
 :root{
@@ -41,17 +41,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--hu);outline-offset:
 .links a.btn{margin-left:4px}
 @keyframes bote{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}58%{transform:translateY(0)}72%{transform:translateY(-4px)}86%{transform:translateY(0)}}
 
-/* Logo: se dibuja grande arriba y se acopla al menú (solo si hay movimiento permitido) */
-@media(prefers-reduced-motion:no-preference){
- .xm{fill-opacity:0;stroke:var(--hu);stroke-width:5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trazo .95s cubic-bezier(.6,0,.3,1) forwards,relleno .4s .8s ease forwards}
- .brand svg{transform-origin:0 0;animation:acopla .95s 1s var(--e) both}
- .brand span{animation:aparece .5s 1.5s both}
- .brand .dotl{animation:aparece .4s .9s both,bote 2.4s 1.9s ease-in-out infinite}
-}
-@keyframes trazo{to{stroke-dashoffset:0}}
-@keyframes relleno{to{fill-opacity:1;stroke-opacity:0}}
-@keyframes acopla{from{transform:scale(2.7)}to{transform:scale(1)}}
-@keyframes aparece{from{opacity:0}to{opacity:1}}
+/* Logo: lo dibuja el scroll de la apertura (js/opening.js mueve --lg de 0 a 1). Arriba del todo está oculto;
+   aparece (trazo → relleno) mientras «Xiomy Cárdenas» hace zoom. Sin JS o con movimiento reducido se ve completo. */
+html.js{--lg:0}
+.xm{fill-opacity:clamp(0,calc((var(--lg,1) - .6) * 2.5),1);stroke:var(--hu);stroke-width:5;stroke-linejoin:round;stroke-dasharray:1;
+  stroke-dashoffset:calc(1 - min(1, var(--lg,1) / .7));stroke-opacity:clamp(0,calc(1 - (var(--lg,1) - .6) * 2.5),1)}
+.brand .dotl{opacity:clamp(0,calc((var(--lg,1) - .5) * 3),1)}
+.brand span{opacity:clamp(0,calc((var(--lg,1) - .75) * 4),1)}
+.brand{pointer-events:auto}
+@media(prefers-reduced-motion:reduce){html.js{--lg:1}}
 
 /* ---------- Botones ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;font:500 15px/1 var(--body);border-radius:99px;padding:16px 30px;text-decoration:none;transition:transform .25s,background .25s,border-color .25s}

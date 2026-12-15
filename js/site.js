@@ -2,10 +2,16 @@
 (function () {
   "use strict";
 
-  /* Cabecera: transparente arriba; al empezar a hacer scroll, cristal oscuro translúcido */
+  /* Cabecera: transparente durante la apertura; después, cristal oscuro translúcido */
   var nav = document.querySelector(".site-nav");
+  var hero = document.getElementById("hero");
   if (nav) {
-    var sync = function () { nav.classList.toggle("is-scrolled", window.scrollY > 8); };
+    /* Durante la apertura (escena fija sobre la foto) la cabecera va transparente; el cristal llega cuando la escena se va */
+    var sync = function () {
+      var at = hero ? hero.offsetHeight - window.innerHeight - 8 : 8;
+      nav.classList.toggle("is-scrolled", window.scrollY > at);
+    };
+    window.addEventListener("resize", sync);
     sync();
     window.addEventListener("scroll", sync, { passive: true });
   }

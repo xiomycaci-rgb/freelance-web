@@ -1,5 +1,5 @@
 /* Punto viajero + camino curvo en S de «Cómo trabajo».
-   0) El punto NACE en el logo (el punto del «XM.») en cuanto termina de dibujarse y baja hasta Tallin mientras el mapa se asienta.
+   0) El punto NACE en el logo (el punto del «XM.») en cuanto el scroll de la apertura termina de dibujarlo y baja hasta Tallin mientras el mapa sube.
    1) Recorre la ruta punteada del mapa mientras el usuario baja el scroll.
    2) Al llegar al borde inferior del mapa desciende (con una curva suave) hasta el inicio del sendero.
    3) Después sigue exactamente las curvas del sendero (que se rellena en crema piedra) y enciende cada paso al tocar su nodo.
@@ -54,8 +54,7 @@ export function initTraveler() {
   fill.style.strokeDashoffset = 1e6;
 
   const logoDot = document.querySelector('.brand .dotl');
-  let ready = false;                            // el punto aparece cuando el logo termina de dibujarse (no antes)
-  setTimeout(() => { ready = true; frame(); }, 2100);
+  const logoReady = () => clamp(((window.__xmLogo ?? 1) - 0.85) / 0.15);   // el punto nace cuando el scroll de la apertura termina de dibujar el logo
   const dot = document.createElement('div');
   dot.className = 'traveler';
   dot.setAttribute('aria-hidden', 'true');
@@ -88,8 +87,8 @@ export function initTraveler() {
     const S2 = Math.max(S1 + 80, tTop - vh * READ);   // …y baja hasta el inicio del sendero
     let x, y, o = 1, k = 1, drawn = 0;
 
-    if (sy < S0) {                                 // 0 · del logo al inicio de la ruta (Tallin)
-      const t = ease(clamp(sy / S0)), p = routePoint(0), lr = logoDot ? logoDot.getBoundingClientRect() : { left: 40, top: 30, width: 0, height: 0 };
+    if (sy < S0) {                                 // 0 · del logo al inicio de la ruta (Tallin): empieza cuando el mapa asoma bajo la apertura
+      const t = ease(clamp((sy - (mapTop - vh)) / (vh - 20))), p = routePoint(0), lr = logoDot ? logoDot.getBoundingClientRect() : { left: 40, top: 30, width: 0, height: 0 };
       const lx = lr.left + lr.width / 2, ly = lr.top + lr.height / 2;
       x = lerp(lx, p.x, t); y = lerp(ly, p.y, t) + sy; k = lerp(0.22, 1, t);
     } else if (sy <= S1) {
@@ -106,7 +105,7 @@ export function initTraveler() {
       x = tLeft + p.x; y = tTop + p.y; drawn = l;
     }
     if (trail) trail.style.strokeDashoffset = (1 - (sy < S0 ? 0 : sy <= S1 ? (sy - S0) / (S1 - S0) : 1)).toFixed(4);
-    dot.style.opacity = ready ? o : 0;
+    dot.style.opacity = o * logoReady();
     dot.style.setProperty('--k', k.toFixed(3));
     dot.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
     dot.classList.toggle('on-map', y < mapBottom);

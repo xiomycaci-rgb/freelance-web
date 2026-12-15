@@ -2,7 +2,7 @@
    Lee TODO de src/data/projects.js: ciudades, contadores, pins y ruta.
    No hay que tocar este archivo para añadir proyectos o ciudades.
 
-   - Las fronteras se dibujan al hacer scroll (stroke-dashoffset), mientras el hero se contrae.
+   - Las fronteras se dibujan al hacer scroll (stroke-dashoffset), mientras el mapa sube tras la apertura.
    - El encuadre se adapta al tamaño: panorámico en escritorio, centrado en las ciudades en móvil. */
 import { CITIES } from '../data/projects.js';
 import { VIEWBOX, BOUNDS, COUNTRIES, NEIGHBORS, SEA_LABEL, CONTEXT_LABELS, project } from './europe.js';
@@ -135,7 +135,7 @@ export function initRouteMap(root) {
     });
   }
 
-  /* Progreso de dibujo 0→1 (ligado al scroll: la tarjeta sube mientras el hero se contrae) */
+  /* Progreso de dibujo 0→1 (ligado al scroll: la tarjeta sube tras el manifiesto) */
   let ready = false;
   function setProgress(q) {
     const part = (el, t) => { el.style.strokeDashoffset = (1 - t).toFixed(4); };

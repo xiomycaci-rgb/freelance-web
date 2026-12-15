@@ -6,22 +6,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Diseño web freelance para negocios latinos en Europa | Xiomy Web Designer</title>
 <meta name="description" content="Diseño web freelance para negocios latinos en Europa. Webs animadas, rápidas y listas para aparecer en Google.">
-<!-- Vista previa: quita la línea siguiente cuando la web tenga su dominio y quieras que Google la indexe -->
-<meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#160E07">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 <!-- Imagen principal del hero: carga prioritaria -->
-<link rel="preload" as="image" href="assets/img/hero-riga.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-cafe.jpg" fetchpriority="high">
 
 <!-- Fuentes sin bloquear el primer render (el texto se ve ya con fuente de sistema y luego cambia) -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 
 <link rel="stylesheet" href="css/styles.css">
-<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/opening.css">
 <link rel="stylesheet" href="css/map.css">
 <link rel="stylesheet" href="css/process.css">
 <link rel="stylesheet" href="css/about.css">
@@ -44,33 +42,39 @@
 </nav>
 
 
-<!-- ============================ HERO ============================
-     Marco redondeado con 2 capas: 1 fondo (foto de Riga) · 2 texto.
-     Todo el contenido está en el HTML desde el primer render; hero.js solo añade profundidad. -->
-<header id="hero" class="hero">
+<!-- ============ APERTURA · HERO + MANIFIESTO (escena fija de 220vh ligada al scroll) ============
+     0 %  → portada con la foto y «Xiomy Cárdenas» gigante.
+     0–60 % → el nombre hace zoom hacia la cámara y se desvanece; aparece el logo XM en la cabecera; la foto se oscurece.
+     60–100 % → manifiesto centrado sobre espresso. Después el scroll continúa solo hacia el mapa.
+     Todo el texto está en el HTML desde el primer render; js/opening.js solo lo anima (sin él se ve la portada completa). -->
+<header id="hero" class="opening">
+  <div class="opening__scene">
+    <div class="opening__frame">
 
-  <!-- Capa 1 · fondo -->
-  <div class="hero__bg">
-    <img src="assets/img/hero-riga.jpg" alt="Xiomy, diseñadora web, en la plaza del Ayuntamiento de Riga" width="1500" height="2010" fetchpriority="high" decoding="async">
-  </div>
+      <div class="opening__cover">
+        <img class="opening__bg" src="assets/img/hero-cafe.jpg" alt="Xiomy, diseñadora web, sonriendo en una cafetería con su portátil y un café" width="1344" height="756" fetchpriority="high" decoding="async">
+        <div class="opening__shade"></div>
+        <div class="opening__dark"></div>
 
-  <!-- Capa 2 · texto -->
-  <div class="hero__copy">
-    <p class="eyebrow">Animación · Interacción · Diseño web</p>
-    <h1>Diseño webs estratégicas con <em>personalidad.</em></h1>
-    <p class="hero__sub">Explorando lugares, descubriendo marcas y creando experiencias digitales.</p>
-    <div class="hero__cta">
-      <a class="btn btn--solid" href="https://wa.me/34624409049?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a>
-      <a class="btn btn--glass" href="#trabajos">Ver mis webs</a>
+        <div class="opening__title">
+          <h1 class="opening__name"><span>Xiomy</span><span>Cárdenas</span><span class="sr-only"> · Diseñadora web freelance para negocios latinos en Europa</span></h1>
+          <div class="opening__cta">
+            <a class="btn btn--solid" href="https://wa.me/34624409049?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a>
+            <a class="btn btn--glass" href="#trabajos">Ver mis webs</a>
+          </div>
+        </div>
+
+        <a class="opening__scroll" href="#trabajos" aria-hidden="true" tabindex="-1"><i></i><span>Explorar la ruta ↓</span></a>
+      </div>
+
+      <div class="manifest">
+        <p class="eyebrow">Animación · Interacción · Diseño web</p>
+        <h2>Diseño webs estratégicas con <em>personalidad.</em></h2>
+        <p class="manifest__sub">Explorando lugares, descubriendo marcas y creando experiencias digitales.</p>
+      </div>
+
     </div>
   </div>
-
-  <!-- Visor + señal de paso al mapa (decorativos) -->
-  <div class="hero__frame" aria-hidden="true">
-    <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
-    <p class="hero__rec"><i></i>REC · RIGA</p>
-  </div>
-  <a class="hero__scroll" href="#trabajos" aria-hidden="true" tabindex="-1"><i></i><span>Explorar la ruta ↓</span></a>
 </header>
 
 <!-- ============ SECCIÓN 2 · LA RUTA DE MIS WEBS (mapa panorámico claro) ============
@@ -283,7 +287,7 @@
   <p class="foot__legal">© 2026 Xiomy Cárdenas · Web Designer</p>
 </footer>
 
-<script src="js/hero.js" defer></script>
+<script src="js/opening.js" defer></script>
 <script src="js/site.js" defer></script>
 <script type="module" src="src/main.js"></script>
 </body>

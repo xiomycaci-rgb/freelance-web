@@ -1,0 +1,87 @@
+/* Apertura · Hero + Manifiesto. Escena fija (sticky) de 100vh dentro de un contenedor de 220vh: el scroll la anima.
+   Solo la paleta: #160E07 · #331E12 · #69594D · #988874 · #B09D83 · #F5EFE6.
+   Variables que mueve js/opening.js (sin JS la portada se ve completa y el manifiesto queda oculto):
+     --zs   escala del nombre gigante (1 → 6.5)      --zo   su opacidad (1 → 0)
+     --d    oscurecimiento de la foto hacia espresso (0 → 1)
+     --m    aparición del manifiesto (0 → 1)
+     --lg   dibujo del logo XM en la cabecera (0 → 1; lo usa css/styles.css) */
+
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.opening{position:relative;height:220vh;height:220svh}                          /* pista de scroll */
+.opening__scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+
+/* Marco editorial: margin 16px, esquinas de 24px, borde piedra */
+.opening__frame{position:absolute;inset:16px;overflow:hidden;isolation:isolate;border-radius:24px;border:1px solid var(--c2);background:var(--c0)}
+.opening__cover{position:absolute;inset:0}
+
+.opening__bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  transform:scale(calc(1 + var(--d,0) * .05));will-change:transform;
+}
+.opening__shade{                                  /* gradiente cálido: nitidez en las letras sin oscurecer el rostro + velo fino arriba para el menú */
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom,rgba(22,14,7,.12) 0%,rgba(22,14,7,.48) 55%,rgba(22,14,7,.85) 100%),
+    linear-gradient(to bottom,rgba(22,14,7,.72) 0%,transparent 18%);
+}
+.opening__dark{position:absolute;inset:0;background:var(--c0);opacity:var(--d,0);pointer-events:none}   /* la foto se funde a espresso */
+
+/* ---- Nombre gigante + botones: tercio medio-inferior, a la altura de hombros y mesa ---- */
+.opening__title{
+  position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;
+  padding:28vh clamp(16px,3vw,48px) clamp(92px,13vh,128px);
+  transform:scale(var(--zs,1));transform-origin:50% 76%;opacity:var(--zo,1);will-change:transform,opacity;
+}
+.opening__name{
+  font:700 clamp(3.6rem,11.8vw,12rem)/.95 var(--sans);letter-spacing:-.055em;color:var(--hu);   /* un solo color, sin cursivas */
+  white-space:nowrap;text-shadow:0 2px 30px rgba(22,14,7,.35);
+}
+.opening__cta{margin-top:clamp(24px,4vh,40px);display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.opening .btn--glass{background:rgba(22,14,7,.55);border-color:var(--c3)}
+
+/* ---- EXPLORAR LA RUTA ↓ ---- */
+.opening__scroll{
+  position:absolute;z-index:3;left:50%;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;
+  font:500 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--c4);white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.8);
+  transform:translateX(-50%);opacity:var(--zo,1);
+}
+.opening__scroll i{position:relative;display:block;width:1px;height:40px;background:rgba(176,157,131,.25);overflow:hidden}
+.opening__scroll i::after{content:"";position:absolute;left:0;top:0;width:100%;height:55%;background:var(--c4);animation:baja 2.2s var(--e) infinite}
+@keyframes baja{0%{transform:translateY(-100%)}70%,100%{transform:translateY(190%)}}
+
+/* ---- Manifiesto (60 → 100 %) ---- */
+.manifest{
+  position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:0 clamp(24px,6vw,96px);
+  opacity:0;visibility:hidden;transform:translate3d(0,28px,0);pointer-events:none;
+}
+.manifest .eyebrow{color:var(--c3);margin-bottom:26px}
+.manifest h2{font:600 clamp(2rem,4.4vw,3.5rem)/1.08 var(--sans);letter-spacing:-.035em;color:var(--hu);max-width:19ch;text-wrap:balance}
+.manifest h2 em{font:italic 400 1.08em/.9 var(--serif);letter-spacing:-.01em;color:var(--c4);padding-right:.04em}
+.manifest__sub{margin-top:26px;max-width:36ch;font-size:clamp(16px,1.5vw,20px);line-height:1.5;color:var(--c3)}
+
+/* ---- Móvil (< 768px): foto encuadrada en la cara y nombre en 2 líneas en la parte baja ---- */
+@media(max-width:767px){
+  .opening__frame{inset:12px;border-radius:20px}
+  .opening__bg{object-position:61% 25%}
+  .opening__title{padding-top:28vh;padding-bottom:104px}
+  .opening__name{font-size:clamp(3.4rem,14.5vw,5.4rem);white-space:normal}
+  .opening__name span:not(.sr-only){display:block}
+  .opening__cta{gap:10px}
+  .opening__cta .btn{padding:15px 22px}
+  .manifest .eyebrow{font-size:11px}
+}
+
+/* ---- Movimiento reducido: sin animación de scroll; portada y manifiesto se leen uno tras otro, estáticos ---- */
+@media(prefers-reduced-motion:reduce){
+  .opening{height:auto}
+  .opening__scene{position:relative;height:auto;overflow:visible}
+  .opening__frame{position:relative;inset:auto;margin:16px;display:flex;flex-direction:column}
+  .opening__cover{position:relative;inset:auto;height:calc(100svh - 32px);min-height:560px}
+  .opening__title,.opening__scroll{transform:none;opacity:1}
+  .opening__scroll{transform:translateX(-50%)}
+  .opening__scroll i::after{animation:none;transform:none;height:100%;opacity:.5}
+  .manifest{position:relative;inset:auto;opacity:1;visibility:visible;transform:none;pointer-events:auto;padding-top:clamp(72px,10vw,120px);padding-bottom:clamp(72px,10vw,120px)}
+  .opening__bg{transform:none}
+}
