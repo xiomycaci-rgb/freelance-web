@@ -37,6 +37,12 @@
   font:700 clamp(3.6rem,11.8vw,12rem)/.95 var(--sans);letter-spacing:-.055em;color:var(--hu);   /* un solo color, sin cursivas */
   white-space:nowrap;text-shadow:0 2px 30px rgba(22,14,7,.35);
 }
+/* ---- Entrada al cargar: las letras suben desde una máscara; los botones aparecen después ---- */
+.opening__mask{display:block;overflow:hidden;padding:.22em .08em .2em;margin:-.22em -.08em -.2em}   /* el padding evita recortar la tilde de la Á y la cola de la y */
+.opening__word{display:block;animation:nameUp .9s cubic-bezier(.16,1,.3,1) both}
+.opening__cta{animation:ctaUp .6s cubic-bezier(.16,1,.3,1) 1.15s both}   /* 0,9 s del nombre + 0,25 s de pausa */
+@keyframes nameUp{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes ctaUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .opening__cta{margin-top:clamp(24px,4vh,40px);display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .opening .btn--glass{background:rgba(22,14,7,.55);border-color:var(--c3)}
 
@@ -75,6 +81,7 @@
 
 /* ---- Movimiento reducido: sin animación de scroll; portada y manifiesto se leen uno tras otro, estáticos ---- */
 @media(prefers-reduced-motion:reduce){
+  .opening__word,.opening__cta{animation:none}
   .opening{height:auto}
   .opening__scene{position:relative;height:auto;overflow:visible}
   .opening__frame{position:relative;inset:auto;margin:16px;display:flex;flex-direction:column}
