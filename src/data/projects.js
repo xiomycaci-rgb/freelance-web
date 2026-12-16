@@ -20,6 +20,9 @@
    video     ruta en projects/ (sin / delante) o null 'projects/vineria-chile.mp4'
    poster    imagen en projects/ o null          'projects/vineria-chile.jpg'
    url       web publicada, o '' para ocultar el enlace 'https://...'
+   publicado true = se ve en el mapa y en la ventana y cuenta en el pin
+             false = queda guardado aquí pero oculto (cuando lo cambies a true aparece solo).
+             Una ciudad sin ningún proyecto publicado se muestra como «Por conquistar».
    ============================================================================ */
 
 /* Contacto: lo usan los botones «Quiero una web así» y «Conquistar este lugar».
@@ -29,7 +32,26 @@ export const CONTACT = {
   message: 'Hola Xiomy, quiero mi web',
 };
 
-export const CITIES = [
+const ALL_CITIES = [
+  {
+    id: 'helsinki',
+    name: 'Helsinki',
+    country: 'Finlandia',
+    lat: 60.1699,
+    lon: 24.9384,
+    projects: [
+      {
+        id: 'mamas-empanadas',
+        name: 'Mamás Empanadas',
+        category: 'Gastronomía · Helsinki',
+        description: 'Web para un negocio de empanadas en Helsinki.',
+        video: null,        // cuando subas el vídeo: 'projects/mamas-empanadas.mp4'
+        poster: null,
+        url: '',
+        publicado: false,   // → true cuando el vídeo esté subido: el pin de Helsinki pasa a «Conquistado»
+      },
+    ],
+  },
   {
     id: 'tallin',
     name: 'Tallin',
@@ -45,6 +67,7 @@ export const CITIES = [
         video: null,
         poster: null,
         url: '',
+        publicado: false,
       },
     ],
   },
@@ -71,6 +94,7 @@ export const CITIES = [
         video: null,
         poster: null,
         url: '',
+        publicado: false,
       },
       {
         id: 'la-pepa',
@@ -80,6 +104,7 @@ export const CITIES = [
         video: null,
         poster: null,
         url: '',
+        publicado: false,
       },
       {
         id: 'vineria-de-chile',
@@ -89,6 +114,7 @@ export const CITIES = [
         video: 'projects/vineria-de-chile.mp4',
         poster: 'projects/vineria-de-chile.jpg',
         url: '',
+        publicado: true,
       },
     ],
   },
@@ -101,3 +127,7 @@ export const CITIES = [
     projects: [],
   },
 ];
+
+/* Solo los proyectos con publicado: true llegan al mapa, a los contadores y a las ventanas.
+   (Si a un proyecto le falta el campo, se considera publicado.) */
+export const CITIES = ALL_CITIES.map((c) => ({ ...c, projects: c.projects.filter((p) => p.publicado !== false) }));

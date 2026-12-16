@@ -1,6 +1,6 @@
 /* Punto viajero + camino curvo en S de «Cómo trabajo».
    0) El punto NACE en el logo (el punto del «XM.») en cuanto el scroll de la apertura termina de dibujarlo y baja hasta Tallin mientras el mapa sube.
-   1) Recorre la ruta punteada del mapa mientras el usuario baja el scroll.
+   1) Recorre la ruta del mapa (Helsinki → Tallin → Riga → Vilna → Varsovia) de forma continua mientras el usuario baja el scroll y tiñe de terracota el tramo recorrido.
    2) Al llegar al borde inferior del mapa desciende (con una curva suave) hasta el inicio del sendero.
    3) Después sigue exactamente las curvas del sendero (que se rellena en crema piedra) y enciende cada paso al tocar su nodo.
    El sendero se calcula a partir de la posición real de los pasos, así que se adapta a cualquier ancho.
@@ -60,7 +60,7 @@ export function initTraveler() {
   dot.setAttribute('aria-hidden', 'true');
   document.body.appendChild(dot);
   const RLEN = route.getTotalLength();
-  const trail = svg.querySelector('.trail-mask');   // tramo ya recorrido del mapa: se oscurece detrás del punto
+  const trail = svg.querySelector('.route-active');   // capa activa (terracota): se tiñe justo detrás del punto, con stroke-dashoffset
 
   /* punto de la ruta del mapa (fracción 0-1) en coordenadas de pantalla */
   function routePoint(f) {
@@ -74,9 +74,13 @@ export function initTraveler() {
     return (lo + hi) / 2;
   }
 
+  /* Progreso del punto por la ruta del mapa, suavizado: sigue al scroll con una inercia corta (rAF), así se mueve de forma
+     continua aunque la rueda del ratón avance a saltos. Fuera del tramo del mapa se ajusta al valor exacto (sin lag). */
+  let fm = 0, lastT = 0;
   let ticking = false;
-  function frame() {
+  function frame(now) {
     ticking = false;
+    const dt = Math.min(64, lastT ? now - lastT : 16); lastT = now;
     const sy = scrollY, vh = innerHeight, vw = document.documentElement.clientWidth;
     const mr = mapSec.getBoundingClientRect(), mapTop = mr.top + sy, mapBottom = mapTop + mr.height, pin = mr.height - mapCard.offsetHeight;
     const tr = timeline.getBoundingClientRect(), tTop = tr.top + sy, tLeft = tr.left + scrollX;
@@ -87,12 +91,15 @@ export function initTraveler() {
     const S2 = Math.max(S1 + 80, tTop - vh * READ);   // …y baja hasta el inicio del sendero
     let x, y, o = 1, k = 1, drawn = 0;
 
+    const inMap = sy >= S0 && sy <= S1, target = sy < S0 ? 0 : inMap ? (sy - S0) / (S1 - S0) : 1;
+    if (inMap) fm += (target - fm) * (1 - Math.exp(-dt / 70)); else fm = target;
+
     if (sy < S0) {                                 // 0 · del logo al inicio de la ruta (Tallin): empieza cuando el mapa asoma bajo la apertura
       const t = ease(clamp((sy - (mapTop - vh)) / (vh - 20))), p = routePoint(0), lr = logoDot ? logoDot.getBoundingClientRect() : { left: 40, top: 30, width: 0, height: 0 };
       const lx = lr.left + lr.width / 2, ly = lr.top + lr.height / 2;
       x = lerp(lx, p.x, t); y = lerp(ly, p.y, t) + sy; k = lerp(0.22, 1, t);
     } else if (sy <= S1) {
-      const f = (sy - S0) / (S1 - S0), p = routePoint(f);
+      const p = routePoint(fm);
       x = p.x; y = p.y + sy;
     } else if (sy < S2) {
       const t = (sy - S1) / (S2 - S1), p = routePoint(1);
@@ -104,7 +111,7 @@ export function initTraveler() {
       const l = lengthAtY(ly), p = fill.getPointAtLength(l);
       x = tLeft + p.x; y = tTop + p.y; drawn = l;
     }
-    if (trail) trail.style.strokeDashoffset = (1 - (sy < S0 ? 0 : sy <= S1 ? (sy - S0) / (S1 - S0) : 1)).toFixed(4);
+    if (trail) trail.style.strokeDashoffset = (1 - fm).toFixed(4);
     dot.style.opacity = o * logoReady();
     dot.style.setProperty('--k', k.toFixed(3));
     dot.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
@@ -115,9 +122,10 @@ export function initTraveler() {
       const nr = nodes[i].getBoundingClientRect();
       s.classList.toggle('is-lit', y >= nr.top + sy + nr.height / 2 - 2);
     });
+    if (inMap && Math.abs(target - fm) > 0.0004 && !ticking) { ticking = true; requestAnimationFrame(frame); }   // sigue hasta alcanzar el scroll
   }
 
-  function refresh() { layout(); frame(); }
+  function refresh() { layout(); frame(performance.now()); }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', refresh);

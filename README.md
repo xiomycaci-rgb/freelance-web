@@ -34,3 +34,6 @@ En `CITIES` de `src/data/projects.js`, dentro de `projects` de la ciudad: `id, n
 ## Cabecera fija, FAQ, cierre y footer
 - La cabecera (`.site-nav`) está FUERA de la apertura a propósito (`position:fixed`). `js/site.js` le añade `.is-scrolled` (cristal oscuro) cuando termina la apertura.
 - `css/closing.css` · FAQ (acordeón, una abierta a la vez; sin JS se leen todas), cierre `#contacto` y footer. Las respuestas del FAQ también van como datos estructurados (JSON-LD) en `index.html`: si cambias un texto, cámbialo en los dos sitios.
+
+## Mapa: proyectos publicados
+En `src/data/projects.js` cada proyecto tiene `publicado: true/false`. Solo los `true` aparecen en el mapa, en los contadores y en las ventanas; una ciudad sin proyectos publicados sale como «Por conquistar». Helsinki (Mamás Empanadas) está en `false`: cámbialo a `true` cuando subas su vídeo y el pin pasa a «Conquistado».

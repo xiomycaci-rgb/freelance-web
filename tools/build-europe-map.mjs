@@ -35,7 +35,7 @@ export const NEIGHBORS = ${JSON.stringify(neighbors)};
 /* Etiquetas de contexto [lon, lat] (se proyectan al dibujar) */
 export const SEA_LABEL = [19.7, 57.6];
 export const CONTEXT_LABELS = [
-  ['Suecia', 15.2, 57.6], ['Finlandia', 25.8, 60.7], ['Bielorrusia', 28.2, 53.5],
+  ['Suecia', 15.2, 57.6], ['Finlandia', 26.6, 62.3], ['Bielorrusia', 28.2, 53.5],
   ['Rusia', 31.3, 57.4], ['Ucrania', 30.5, 50.5], ['Alemania', 11.4, 51.6],
 ];
 

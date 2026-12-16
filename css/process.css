@@ -40,7 +40,10 @@
 .traveler::before{left:-11px;top:-11px;width:22px;height:22px;box-sizing:border-box;background:#F5EFE6;border:2.5px solid #B09D83;
   filter:drop-shadow(0 0 10px rgba(176,157,131,.5));transform:scale(var(--k,1));transition:transform .45s var(--e),box-shadow .45s ease}
 .traveler::after{left:-11px;top:-11px;width:22px;height:22px;border:1.5px solid #B09D83;animation:traveler-pulse 2.4s ease-out infinite}
-.traveler.on-map::before{transform:scale(calc(1.5 * var(--k,1)));box-shadow:0 0 0 3px #160E07,0 0 0 11px rgba(22,14,7,.16),0 6px 18px rgba(22,14,7,.35)}
+/* Sobre el mapa: punto minimalista de 8px (terracota, centro marfil, halo suave). Fuera del mapa (Cómo trabajo) conserva su aspecto. */
+.traveler.on-map::before{left:-4px;top:-4px;width:8px;height:8px;border:0;filter:none;transform:scale(var(--k,1));
+  background:radial-gradient(circle,#F5EFE6 0 1.7px,#C85A32 2.2px);box-shadow:0 0 0 4px rgba(200,90,50,.35),0 0 14px 5px rgba(200,90,50,.22)}
+.traveler.on-map::after{opacity:0;animation:none}
 @keyframes traveler-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
 
 @media(max-width:767px){

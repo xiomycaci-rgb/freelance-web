@@ -50,15 +50,13 @@ function buildMap(routeD) {
   const countries = COUNTRIES.map((c) => `<path class="map-country" data-name="${c.name}" pathLength="1" d="${c.d}"/>`).join('');
   const labelsC = COUNTRIES.map((c) => `<span class="map__label map__label--country" data-lonlat="${(COUNTRY_LABEL_AT[c.name] || []).join(',')}" data-xy="${c.c.join(',')}">${c.name}</span>`).join('');
   const labelsX = CONTEXT_LABELS.map(([t, lon, lat]) => `<span class="map__label map__label--ctx" data-lonlat="${lon},${lat}">${t}</span>`).join('');
-  return `<svg class="map__svg" viewBox="0 0 ${VIEWBOX.width} ${VIEWBOX.height}" role="img" aria-label="Mapa del Mar Báltico con Estonia, Letonia, Lituania y Polonia, y las ciudades donde he diseñado webs">
+  return `<svg class="map__svg" viewBox="0 0 ${VIEWBOX.width} ${VIEWBOX.height}" role="img" aria-label="Mapa del Mar Báltico con la costa sur de Finlandia, Estonia, Letonia, Lituania y Polonia, y las ciudades donde he diseñado webs">
       <defs><mask id="route-reveal" maskUnits="userSpaceOnUse" x="${BOUNDS.x0}" y="${BOUNDS.y0}" width="${BOUNDS.x1 - BOUNDS.x0}" height="${BOUNDS.y1 - BOUNDS.y0}">
-        <path class="route-mask" pathLength="1" d="${routeD}"/></mask>
-        <mask id="route-trail" maskUnits="userSpaceOnUse" x="${BOUNDS.x0}" y="${BOUNDS.y0}" width="${BOUNDS.x1 - BOUNDS.x0}" height="${BOUNDS.y1 - BOUNDS.y0}"><path class="trail-mask" pathLength="1" d="${routeD}"/></mask></defs>
+        <path class="route-mask" pathLength="1" d="${routeD}"/></mask></defs>
       <path class="map-neigh" pathLength="1" d="${NEIGHBORS}"/>
       <g>${countries}</g>
       <path class="route-line" d="${routeD}" mask="url(#route-reveal)"/>
-      <path class="route-glow" d="${routeD}" mask="url(#route-trail)"/>
-      <path class="route-line route-line--done" d="${routeD}" mask="url(#route-trail)"/>
+      <path class="route-active" pathLength="1" d="${routeD}"/>
     </svg>
     ${labelsC}${labelsX}
     <span class="map__label map__label--sea" data-lonlat="${SEA_LABEL.join(',')}">Mar Báltico</span>
@@ -80,7 +78,7 @@ function computeView(a, C) {
     v = a >= D.width / D.height ? { w: D.width, h: D.width / a } : { h: D.height, w: D.height * a };
     v.x = (D.width - v.w) / 2; v.y = (D.height - v.h) / 2;
     const pad = 95;                                 // las 4 ciudades siempre dentro, con margen
-    const need = { x0: C.x0 - pad, x1: C.x1 + pad, y0: C.y0 - pad - 20, y1: C.y1 + pad };
+    const need = { x0: C.x0 - pad, x1: C.x1 + pad, y0: C.y0 - pad - 90, y1: C.y1 + pad };
     if (need.x0 < v.x || need.x1 > v.x + v.w || need.y0 < v.y || need.y1 > v.y + v.h) {
       const ux0 = Math.min(v.x, need.x0), ux1 = Math.max(v.x + v.w, need.x1), uy0 = Math.min(v.y, need.y0), uy1 = Math.max(v.y + v.h, need.y1);
       const bw = ux1 - ux0, bh = uy1 - uy0;
@@ -109,6 +107,7 @@ export function initRouteMap(root) {
   const neigh = svg.querySelector('.map-neigh');
   const countryEls = ORDER.map((n) => svg.querySelector(`.map-country[data-name="${n}"]`)).filter(Boolean);
   const routeMask = svg.querySelector('.route-mask');
+  const active = svg.querySelector('.route-active');
   const pins = [...map.querySelectorAll('.pin')];
   const labels = [...map.querySelectorAll('.map__label')];
 
@@ -123,7 +122,7 @@ export function initRouteMap(root) {
     pins.forEach((el, i) => {
       const [px, py] = at(positions[i].x, positions[i].y);
       el.style.left = px.toFixed(1) + 'px'; el.style.top = py.toFixed(1) + 'px';
-      el.classList.toggle('pin--left', CITIES[i].labelSide ? CITIES[i].labelSide === 'left' : px / cw > 0.62);
+      el.classList.toggle('pin--left', CITIES[i].labelSide ? CITIES[i].labelSide === 'left' : px / cw > (cw < 600 ? 0.56 : 0.62));
     });
     labels.forEach((el) => {
       let x, y;
