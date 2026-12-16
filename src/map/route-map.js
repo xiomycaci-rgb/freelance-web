@@ -122,7 +122,9 @@ export function initRouteMap(root) {
     pins.forEach((el, i) => {
       const [px, py] = at(positions[i].x, positions[i].y);
       el.style.left = px.toFixed(1) + 'px'; el.style.top = py.toFixed(1) + 'px';
-      el.classList.toggle('pin--left', CITIES[i].labelSide ? CITIES[i].labelSide === 'left' : px / cw > (cw < 600 ? 0.56 : 0.62));
+      // En móvil (<768px) Helsinki lleva la etiqueta a la derecha y Tallin a la izquierda: lados opuestos, nunca se tocan.
+      const side = innerWidth < 768 ? { helsinki: 'right', tallin: 'left' }[CITIES[i].id] : null;
+      el.classList.toggle('pin--left', side ? side === 'left' : CITIES[i].labelSide ? CITIES[i].labelSide === 'left' : px / cw > (cw < 600 ? 0.56 : 0.62));
     });
     labels.forEach((el) => {
       let x, y;
