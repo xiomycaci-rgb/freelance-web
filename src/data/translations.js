@@ -7,8 +7,8 @@
    ============================================================================ */
 export const TR = {
   es: {
-    'meta.title': 'Diseño web freelance para negocios latinos en Europa | Xiomy Web Designer',
-    'meta.desc': 'Diseño web freelance para negocios latinos en Europa. Webs animadas, rápidas y listas para aparecer en Google.',
+    'meta.title': 'Xiomy Cárdenas — Diseño Web Estratégico con Personalidad | Europa',
+    'meta.desc': 'Diseño webs a medida, interactivas y con personalidad para restaurantes y negocios en Europa. Proyectos reales en Lituania, Estonia y más.',
     'lang.label': 'Idioma',
     'nav.label': 'Principal',
     'nav.menu': 'Menú',
@@ -85,8 +85,8 @@ export const TR = {
   },
 
   en: {
-    'meta.title': 'Freelance web design for Latino businesses in Europe | Xiomy Web Designer',
-    'meta.desc': 'Freelance web design for Latino businesses in Europe. Animated, fast websites ready to show up on Google.',
+    'meta.title': 'Xiomy Cárdenas — Strategic Web Design with Personality | Europe',
+    'meta.desc': 'Custom, interactive websites with personality for restaurants and businesses in Europe. Real projects in Lithuania, Estonia and more.',
     'lang.label': 'Language',
     'nav.label': 'Main',
     'nav.menu': 'Menu',
