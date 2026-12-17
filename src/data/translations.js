@@ -11,6 +11,7 @@ export const TR = {
     'meta.desc': 'Diseño web freelance para negocios latinos en Europa. Webs animadas, rápidas y listas para aparecer en Google.',
     'lang.label': 'Idioma',
     'nav.label': 'Principal',
+    'nav.menu': 'Menú',
     'nav.works': 'Trabajos', 'nav.process': 'Cómo trabajo', 'nav.about': 'Sobre mí', 'nav.faq': 'FAQ', 'nav.cta': 'Quiero mi web',
     'wa.message': 'Hola Xiomy, quiero mi web',
 
@@ -88,6 +89,7 @@ export const TR = {
     'meta.desc': 'Freelance web design for Latino businesses in Europe. Animated, fast websites ready to show up on Google.',
     'lang.label': 'Language',
     'nav.label': 'Main',
+    'nav.menu': 'Menu',
     'nav.works': 'Work', 'nav.process': 'How I work', 'nav.about': 'About', 'nav.faq': 'FAQ', 'nav.cta': 'Get my website',
     'wa.message': "Hi Xiomy, I'd like a website",
 

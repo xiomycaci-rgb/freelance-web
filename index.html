@@ -43,8 +43,20 @@
     <a href="#faq" data-i18n="nav.faq">FAQ</a>
     <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label"><button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button><span aria-hidden="true">|</span><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div>
     <a class="btn btn--sm" data-wa data-i18n="nav.cta" href="https://wa.me/34624409049?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mnav" aria-label="Menú" data-i18n-attr="aria-label:nav.menu"><i></i><i></i></button>
   </div>
 </nav>
+
+<!-- Menú móvil (<768px): panel a pantalla completa. Va FUERA de .site-nav a propósito (el cristal con backdrop-filter rompería position:fixed). -->
+<div class="mnav" id="mnav" aria-hidden="true">
+  <nav class="mnav__links" aria-label="Principal" data-i18n-attr="aria-label:nav.label">
+    <a href="#trabajos" data-i18n="nav.works">Trabajos</a>
+    <a href="#proceso" data-i18n="nav.process">Cómo trabajo</a>
+    <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    <a class="btn btn--solid mnav__cta" data-wa data-i18n="nav.cta" href="https://wa.me/34624409049?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a>
+  </nav>
+</div>
 
 
 <!-- ============ APERTURA · HERO + MANIFIESTO (escena fija de 220vh ligada al scroll) ============
