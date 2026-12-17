@@ -34,14 +34,15 @@
 <!-- ============ CABECERA FIJA (todo el recorrido) ============
      Va FUERA del hero a propósito: el hero usa transform/filter y eso rompería position:fixed.
      Logo XM y animación de trazo intactos. js/site.js le añade .is-scrolled (cristal oscuro) al empezar a hacer scroll. -->
-<nav class="site-nav" aria-label="Principal">
+<nav class="site-nav" aria-label="Principal" data-i18n-attr="aria-label:nav.label">
   <a class="brand" href="#hero"><svg viewBox="456 353 330 194" width="56" aria-hidden="true"><path class="xm" pathLength="1" d="M507 375L545 430L478 524L510 524L561 452L600 506L639 452L690 524L722 524L639 407L600 461L577 428L615 375L583 375L561 406L539 375Z"/><circle class="dotl" cx="750" cy="512" r="12"/></svg><span>Xiomy | Web Designer</span></a>
   <div class="links">
-    <a href="#trabajos">Trabajos</a>
-    <a href="#proceso">Cómo trabajo</a>
-    <a href="#sobre-mi">Sobre mí</a>
-    <a href="#faq">FAQ</a>
-    <a class="btn btn--sm" href="https://wa.me/34624409049?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a>
+    <a href="#trabajos" data-i18n="nav.works">Trabajos</a>
+    <a href="#proceso" data-i18n="nav.process">Cómo trabajo</a>
+    <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label"><button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button><span aria-hidden="true">|</span><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div>
+    <a class="btn btn--sm" data-wa data-i18n="nav.cta" href="https://wa.me/34624409049?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a>
   </div>
 </nav>
 
@@ -56,25 +57,25 @@
     <div class="opening__frame">
 
       <div class="opening__cover">
-        <img class="opening__bg" src="assets/img/hero-cafe.jpg" alt="Xiomy, diseñadora web, sonriendo en una cafetería con su portátil y un café" width="1344" height="756" fetchpriority="high" decoding="async">
+        <img class="opening__bg" src="assets/img/hero-cafe.jpg" alt="Xiomy, diseñadora web, sonriendo en una cafetería con su portátil y un café" data-i18n-attr="alt:hero.alt" width="1344" height="756" fetchpriority="high" decoding="async">
         <div class="opening__shade"></div>
         <div class="opening__dark"></div>
 
         <div class="opening__title">
-          <h1 class="opening__name"><span class="sr-only">Xiomy Cárdenas</span><span class="opening__mask" aria-hidden="true"><span class="opening__word"><span><span class="ch" style="--index:0">X</span><span class="ch" style="--index:1">i</span><span class="ch" style="--index:2">o</span><span class="ch" style="--index:3">m</span><span class="ch" style="--index:4">y</span></span><span><span class="ch" style="--index:5">C</span><span class="ch" style="--index:6">á</span><span class="ch" style="--index:7">r</span><span class="ch" style="--index:8">d</span><span class="ch" style="--index:9">e</span><span class="ch" style="--index:10">n</span><span class="ch" style="--index:11">a</span><span class="ch" style="--index:12">s</span></span></span></span><span class="sr-only"> · Diseñadora web freelance para negocios latinos en Europa</span></h1>
+          <h1 class="opening__name"><span class="sr-only">Xiomy Cárdenas</span><span class="opening__mask" aria-hidden="true"><span class="opening__word"><span><span class="ch" style="--index:0">X</span><span class="ch" style="--index:1">i</span><span class="ch" style="--index:2">o</span><span class="ch" style="--index:3">m</span><span class="ch" style="--index:4">y</span></span><span><span class="ch" style="--index:5">C</span><span class="ch" style="--index:6">á</span><span class="ch" style="--index:7">r</span><span class="ch" style="--index:8">d</span><span class="ch" style="--index:9">e</span><span class="ch" style="--index:10">n</span><span class="ch" style="--index:11">a</span><span class="ch" style="--index:12">s</span></span></span></span><span class="sr-only" data-i18n="hero.sr"> · Diseñadora web freelance para negocios latinos en Europa</span></h1>
           <div class="opening__cta">
-            <a class="btn btn--solid" href="https://wa.me/34624409049?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a>
-            <a class="btn btn--glass" href="#trabajos">Ver mis webs</a>
+            <a class="btn btn--solid" data-wa data-i18n="hero.cta1" href="https://wa.me/34624409049?text=Hola%20Xiomy%2C%20quiero%20mi%20web" rel="noopener">Quiero mi web</a>
+            <a class="btn btn--glass" href="#trabajos" data-i18n="hero.cta2">Ver mis webs</a>
           </div>
         </div>
 
-        <a class="opening__scroll" href="#trabajos" aria-hidden="true" tabindex="-1"><i></i><span>Explorar la ruta ↓</span></a>
+        <a class="opening__scroll" href="#trabajos" aria-hidden="true" tabindex="-1"><i></i><span data-i18n="hero.scroll">Explorar la ruta ↓</span></a>
       </div>
 
       <div class="manifest">
-        <p class="eyebrow">Animación · Interacción · Diseño web</p>
-        <h2>Diseño webs estratégicas con <em>personalidad.</em></h2>
-        <p class="manifest__sub">Explorando lugares, descubriendo marcas y creando experiencias digitales.</p>
+        <p class="eyebrow" data-i18n="manifest.eyebrow">Animación · Interacción · Diseño web</p>
+        <h2 data-i18n-html="manifest.h2">Diseño webs estratégicas con <em>personalidad.</em></h2>
+        <p class="manifest__sub" data-i18n="manifest.sub">Explorando lugares, descubriendo marcas y creando experiencias digitales.</p>
       </div>
 
     </div>
@@ -89,12 +90,12 @@
     <noscript><p class="route__nojs">Proyectos: Pan y Vino (Tallin) y Vinería de Chile (Vilna).</p></noscript>
   </div>
   <div class="route__title">
-    <p class="eyebrow">Mapa Báltico</p>
-    <h2 id="route-h">La ruta de mis <em>webs</em></h2>
-    <p class="route__text">Cada negocio, en su ciudad. Haz clic en un pin para ver las webs que he diseñado allí.</p>
+    <p class="eyebrow" data-i18n="map.eyebrow">Mapa Báltico</p>
+    <h2 id="route-h" data-i18n-html="map.h2">La ruta de mis <em>webs</em></h2>
+    <p class="route__text" data-i18n="map.text">Cada negocio, en su ciudad. Haz clic en un pin para ver las webs que he diseñado allí.</p>
     <ul class="legend" aria-hidden="true">
-      <li><i class="k-won"></i>Conquistado</li>
-      <li><i class="k-soon"></i>Por conquistar</li>
+      <li><i class="k-won"></i><span data-i18n="legend.won">Conquistado</span></li>
+      <li><i class="k-soon"></i><span data-i18n="legend.soon">Por conquistar</span></li>
     </ul>
   </div>
 </section>
@@ -105,8 +106,8 @@
      El punto viajero (src/process/traveler.js) nace en el logo, baja al mapa, recorre la ruta y sigue por la curva. -->
 <section id="proceso" class="process" aria-labelledby="proceso-h">
   <header class="process__head">
-    <p class="eyebrow">Mi proceso</p>
-    <h2 id="proceso-h"><span>Cómo</span> <em>trabajo</em></h2>
+    <p class="eyebrow" data-i18n="proc.eyebrow">Mi proceso</p>
+    <h2 id="proceso-h" data-i18n-html="proc.h2"><span>Cómo</span> <em>trabajo</em></h2>
   </header>
 
   <div class="timeline">
@@ -117,54 +118,54 @@
         <span class="step__node" aria-hidden="true"></span>
         <div class="step__body">
           <span class="step__num" aria-hidden="true">01</span>
-          <h3>Reserva</h3>
-          <p>Firmas el acuerdo, pagas el anticipo y me mandas tu identidad.</p>
-          <p class="step__sub">*En paralelo te envío una guía en PDF para sacar tu dominio si todavía no lo tienes. Siempre queda a tu nombre.</p>
+          <h3 data-i18n="s1.h">Reserva</h3>
+          <p data-i18n="s1.p">Firmas el acuerdo, pagas el anticipo y me mandas tu identidad.</p>
+          <p class="step__sub" data-i18n="s1.sub">*En paralelo te envío una guía en PDF para sacar tu dominio si todavía no lo tienes. Siempre queda a tu nombre.</p>
         </div>
       </li>
       <li class="step step--r">
         <span class="step__node" aria-hidden="true"></span>
         <div class="step__body">
           <span class="step__num" aria-hidden="true">02</span>
-          <h3>Maqueta</h3>
-          <p>Te muestro la página principal con animaciones en 4 días.</p>
+          <h3 data-i18n="s2.h">Maqueta</h3>
+          <p data-i18n="s2.p">Te muestro la página principal con animaciones en 4 días.</p>
         </div>
       </li>
       <li class="step step--l">
         <span class="step__node" aria-hidden="true"></span>
         <div class="step__body">
           <span class="step__num" aria-hidden="true">03</span>
-          <h3>Contenido</h3>
-          <p>Apruebas la maqueta y me pasas los textos e imágenes finales.</p>
+          <h3 data-i18n="s3.h">Contenido</h3>
+          <p data-i18n="s3.p">Apruebas la maqueta y me pasas los textos e imágenes finales.</p>
         </div>
       </li>
       <li class="step step--r">
         <span class="step__node" aria-hidden="true"></span>
         <div class="step__body">
           <span class="step__num" aria-hidden="true">04</span>
-          <h3>Publicación</h3>
-          <p>Tu web online en 12–15 días desde que recibo el contenido final.</p>
+          <h3 data-i18n="s4.h">Publicación</h3>
+          <p data-i18n="s4.p">Tu web online en 12–15 días desde que recibo el contenido final.</p>
         </div>
       </li>
     </ol>
   </div>
 
-  <p class="process__note">*Si se demora el contenido o la aprobación, también se mueve la fecha de entrega.</p>
+  <p class="process__note" data-i18n="proc.note">*Si se demora el contenido o la aprobación, también se mueve la fecha de entrega.</p>
 </section>
 <!-- ============ SECCIÓN 4 · SOBRE MÍ ============ -->
 <section id="sobre-mi" class="about" aria-labelledby="about-h">
   <div class="about__inner">
     <div class="about__photo">
-      <img src="assets/img/xiomy-about.jpg" alt="Retrato de Xiomy, diseñadora web, con jersey negro de cuello alto" width="800" height="937" loading="lazy" decoding="async">
+      <img src="assets/img/xiomy-about.jpg" alt="Retrato de Xiomy, diseñadora web, con jersey negro de cuello alto" data-i18n-attr="alt:about.alt" width="800" height="937" loading="lazy" decoding="async">
     </div>
     <div class="about__copy">
-      <p class="eyebrow">Sobre mí</p>
-      <h2 id="about-h"><span>Hola, soy</span> <em>Xiomy.</em></h2>
-      <p class="about__text">Diseño y construyo webs a medida mientras exploro distintos rincones de Europa. Me apasiona darle forma visual y movimiento a las ideas de cada marca para que su presencia digital se sienta viva, cuidada y realmente suya—lejos de las plantillas repetidas.</p>
+      <p class="eyebrow" data-i18n="about.eyebrow">Sobre mí</p>
+      <h2 id="about-h" data-i18n-html="about.h2"><span>Hola, soy</span> <em>Xiomy.</em></h2>
+      <p class="about__text" data-i18n="about.text">Diseño y construyo webs a medida mientras exploro distintos rincones de Europa. Me apasiona darle forma visual y movimiento a las ideas de cada marca para que su presencia digital se sienta viva, cuidada y realmente suya—lejos de las plantillas repetidas.</p>
       <ul class="about__facts">
-        <li>Diseño con intención</li>
-        <li>Proceso 1 a 1</li>
-        <li>Base en Europa</li>
+        <li data-i18n="about.f1">Diseño con intención</li>
+        <li data-i18n="about.f2">Proceso 1 a 1</li>
+        <li data-i18n="about.f3">Base en Europa</li>
       </ul>
     </div>
   </div>
@@ -175,34 +176,34 @@
 <section id="faq" class="faq" aria-labelledby="faq-h">
   <div class="faq__inner">
     <header class="faq__intro">
-      <p class="eyebrow">FAQ</p>
-      <h2 id="faq-h"><span>Preguntas</span> <em>frecuentes.</em></h2>
-      <p class="faq__lead">Todo lo que necesitas saber antes de empezar tu web. Si tienes otra duda, escríbeme directo.</p>
+      <p class="eyebrow" data-i18n="faq.eyebrow">FAQ</p>
+      <h2 id="faq-h" data-i18n-html="faq.h2"><span>Preguntas</span> <em>frecuentes.</em></h2>
+      <p class="faq__lead" data-i18n="faq.lead">Todo lo que necesitas saber antes de empezar tu web. Si tienes otra duda, escríbeme directo.</p>
     </header>
     <div class="faq__list">
       <div class="faq__item is-open">
-        <h3><button type="button" class="faq__q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span class="faq__n">01</span><span class="faq__t">¿Cuánto tarda en estar lista mi web?</span><i class="faq__i" aria-hidden="true"></i></button></h3>
-        <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>En 4 días tienes la maqueta interactiva de la página principal. Una vez que la apruebas y me envías los textos e imágenes finales, tu web queda publicada en 12 a 15 días.</p></div></div>
+        <h3><button type="button" class="faq__q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span class="faq__n">01</span><span class="faq__t" data-i18n="faq.q1">¿Cuánto tarda en estar lista mi web?</span><i class="faq__i" aria-hidden="true"></i></button></h3>
+        <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p data-i18n="faq.a1">En 4 días tienes la maqueta interactiva de la página principal. Una vez que la apruebas y me envías los textos e imágenes finales, tu web queda publicada en 12 a 15 días.</p></div></div>
       </div>
       <div class="faq__item">
-        <h3><button type="button" class="faq__q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span class="faq__n">02</span><span class="faq__t">¿Cómo funciona el pago?</span><i class="faq__i" aria-hidden="true"></i></button></h3>
-        <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>Trabajamos con un 50 % de anticipo al firmar el acuerdo para reservar tu fecha en agenda, y el 50 % restante antes de publicar la web en tu dominio.</p></div></div>
+        <h3><button type="button" class="faq__q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span class="faq__n">02</span><span class="faq__t" data-i18n="faq.q2">¿Cómo funciona el pago?</span><i class="faq__i" aria-hidden="true"></i></button></h3>
+        <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p data-i18n="faq.a2">Trabajamos con un 50 % de anticipo al firmar el acuerdo para reservar tu fecha en agenda, y el 50 % restante antes de publicar la web en tu dominio.</p></div></div>
       </div>
       <div class="faq__item">
-        <h3><button type="button" class="faq__q" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span class="faq__n">03</span><span class="faq__t">¿El dominio y el hosting quedan a mi nombre?</span><i class="faq__i" aria-hidden="true"></i></button></h3>
-        <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Sí, 100 % a tu nombre. Si todavía no los tienes, te envío una guía en PDF paso a paso para contratarlos en minutos sin complicaciones técnicas.</p></div></div>
+        <h3><button type="button" class="faq__q" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span class="faq__n">03</span><span class="faq__t" data-i18n="faq.q3">¿El dominio y el hosting quedan a mi nombre?</span><i class="faq__i" aria-hidden="true"></i></button></h3>
+        <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p data-i18n="faq.a3">Sí, 100 % a tu nombre. Si todavía no los tienes, te envío una guía en PDF paso a paso para contratarlos en minutos sin complicaciones técnicas.</p></div></div>
       </div>
       <div class="faq__item">
-        <h3><button type="button" class="faq__q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span class="faq__n">04</span><span class="faq__t">¿Qué pasa si aún no tengo textos o fotos profesionales?</span><i class="faq__i" aria-hidden="true"></i></button></h3>
-        <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Te oriento sobre qué estructura de textos funciona mejor para tu negocio y podemos avanzar con material provisional mientras preparas tus fotos.</p></div></div>
+        <h3><button type="button" class="faq__q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span class="faq__n">04</span><span class="faq__t" data-i18n="faq.q4">¿Qué pasa si aún no tengo textos o fotos profesionales?</span><i class="faq__i" aria-hidden="true"></i></button></h3>
+        <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p data-i18n="faq.a4">Te oriento sobre qué estructura de textos funciona mejor para tu negocio y podemos avanzar con material provisional mientras preparas tus fotos.</p></div></div>
       </div>
       <div class="faq__item">
-        <h3><button type="button" class="faq__q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span class="faq__n">05</span><span class="faq__t">¿Mi web se verá bien en móviles y aparecerá en Google?</span><i class="faq__i" aria-hidden="true"></i></button></h3>
-        <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>Sí, cada web se diseña adaptada a móvil, con carga rápida, animaciones fluidas y estructura SEO básica lista para Google.</p></div></div>
+        <h3><button type="button" class="faq__q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span class="faq__n">05</span><span class="faq__t" data-i18n="faq.q5">¿Mi web se verá bien en móviles y aparecerá en Google?</span><i class="faq__i" aria-hidden="true"></i></button></h3>
+        <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p data-i18n="faq.a5">Sí, cada web se diseña adaptada a móvil, con carga rápida, animaciones fluidas y estructura SEO básica lista para Google.</p></div></div>
       </div>
     </div>
   </div>
-  <script type="application/ld+json">
+  <script type="application/ld+json" id="faq-ld">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -255,10 +256,10 @@
 <!-- ============ SECCIÓN 6 · CIERRE «QUIERO MI WEB» (sin formulario) ============ -->
 <section id="contacto" class="cta" aria-labelledby="cta-h">
   <div class="cta__card">
-    <h2 id="cta-h">¿Ponemos tu negocio <em>en el mapa?</em></h2>
-    <p class="cta__sub">Escríbeme con tu idea y armamos juntos una web con personalidad.</p>
-    <a class="cta__btn" href="https://wa.me/34624409049?text=Hola%20Xiomy%2C%20quiero%20mi%20web" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Empezar mi web</span></a>
-    <p class="cta__alt">¿Prefieres no usar WhatsApp? <a href="mailto:xiomycardecie01@outlook.es">Escríbeme por correo</a></p>
+    <h2 id="cta-h" data-i18n-html="cta.h2">¿Ponemos tu negocio <em>en el mapa?</em></h2>
+    <p class="cta__sub" data-i18n="cta.sub">Escríbeme con tu idea y armamos juntos una web con personalidad.</p>
+    <a class="cta__btn" data-wa href="https://wa.me/34624409049?text=Hola%20Xiomy%2C%20quiero%20mi%20web" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-i18n="cta.btn">Empezar mi web</span></a>
+    <p class="cta__alt"><span data-i18n="cta.alt">¿Prefieres no usar WhatsApp?</span> <a href="mailto:xiomycardecie01@outlook.es" data-i18n="cta.mail">Escríbeme por correo</a></p>
   </div>
 </section>
 
@@ -268,19 +269,19 @@
     <div class="foot__sign">
       <p class="foot__name">Xiomy Cárdenas</p>
       <p class="foot__role">Web Designer</p>
-      <p class="foot__desc">Diseñadora web freelance en Europa. Creando experiencias digitales con personalidad.</p>
+      <p class="foot__desc" data-i18n="foot.desc">Diseñadora web freelance en Europa. Creando experiencias digitales con personalidad.</p>
     </div>
-    <nav class="foot__col" aria-label="Secciones">
-      <p class="eyebrow">Secciones</p>
+    <nav class="foot__col" aria-label="Secciones" data-i18n-attr="aria-label:foot.sectionsLabel">
+      <p class="eyebrow" data-i18n="foot.sections">Secciones</p>
       <ul>
-        <li><a href="#trabajos">Trabajos</a></li>
-        <li><a href="#proceso">Cómo trabajo</a></li>
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#faq">Preguntas frecuentes</a></li>
+        <li><a href="#trabajos" data-i18n="nav.works">Trabajos</a></li>
+        <li><a href="#proceso" data-i18n="nav.process">Cómo trabajo</a></li>
+        <li><a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a></li>
+        <li><a href="#faq" data-i18n="foot.faq">Preguntas frecuentes</a></li>
       </ul>
     </nav>
     <div class="foot__col">
-      <p class="eyebrow">Contacto</p>
+      <p class="eyebrow" data-i18n="foot.contact">Contacto</p>
       <ul>
         <li><a href="mailto:xiomycardecie01@outlook.es">xiomycardecie01@outlook.es</a></li>
         <li><a href="https://instagram.com/xiomy.dev" target="_blank" rel="noopener">Instagram (@xiomy.dev)</a></li>

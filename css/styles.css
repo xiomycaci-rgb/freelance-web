@@ -39,6 +39,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--hu);outline-offset:
 .dotl{fill:var(--hu);transform-box:fill-box;transform-origin:center;animation:bote 2.4s ease-in-out infinite}
 .links{display:flex;align-items:center;gap:clamp(18px,2.4vw,32px)}
 .links a.btn{margin-left:4px}
+/* Selector de idioma ES | EN: activo #F5EFE6, inactivo #988874 */
+.lang{display:flex;align-items:center;gap:2px;font:600 13px/1 var(--body);letter-spacing:.08em}
+.lang button{background:none;border:0;padding:10px 6px;min-width:32px;min-height:36px;color:#988874;font:inherit;letter-spacing:inherit;cursor:pointer;transition:color .2s}
+.lang button:hover{color:#F5EFE6}
+.lang button[aria-pressed="true"]{color:#F5EFE6}
+.lang button:focus-visible{outline:2px solid #F5EFE6;outline-offset:2px;border-radius:6px}
+.lang span{color:#69594D}
+.site-nav .btn--sm{white-space:nowrap}
+@media(max-width:480px){.links{gap:8px}.lang button{padding:10px 4px;min-width:28px}.site-nav .btn--sm{padding-inline:14px}}
 @keyframes bote{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}58%{transform:translateY(0)}72%{transform:translateY(-4px)}86%{transform:translateY(0)}}
 
 /* Logo: lo dibuja el scroll de la apertura (js/opening.js mueve --lg de 0 a 1). Arriba del todo está oculto;

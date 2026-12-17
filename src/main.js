@@ -1,4 +1,5 @@
 /* Punto de entrada de los módulos. La apertura (hero + manifiesto) tiene su propio js/opening.js. */
+import './i18n.js';                          // idioma ES / EN (selector del header)
 import { initRouteMap } from './map/route-map.js';
 import { initTraveler } from './process/traveler.js';
 

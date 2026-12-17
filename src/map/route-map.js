@@ -7,10 +7,11 @@
 import { CITIES } from '../data/projects.js';
 import { VIEWBOX, BOUNDS, COUNTRIES, NEIGHBORS, SEA_LABEL, CONTEXT_LABELS, project } from './europe.js';
 import { openProjects, openProspect } from './modal.js';
+import { t, loc, geo, onLang } from '../i18n.js';
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = (t) => 1 - Math.pow(1 - t, 3);
-const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const count = (n) => `${n} ${t(n === 1 ? 'map.project' : 'map.projects')}`;
 const ORDER = ['Estonia', 'Letonia', 'Lituania', 'Polonia'];               // orden de dibujo, de norte a sur
 const COUNTRY_LABEL_AT = { Estonia: [26.1, 58.7], Letonia: [25.4, 57.45], Polonia: [19.6, 51.6] }; // [lon, lat]; si falta, centro del país
 
@@ -33,24 +34,29 @@ function smoothPath(pts) {
 /* ── Marcado ───────────────────────────────────────────────────────────────── */
 const xIcon = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
+/* Textos de un pin (cambian con el idioma) */
+function pinText(city) {
+  const n = city.projects.length, won = n > 0, name = loc(city, 'name'), country = loc(city, 'country');
+  const label = won
+    ? `<strong>${name}</strong><small>${count(n)}</small>`
+    : `<strong>${name}</strong><em class="badge">${t('map.badge')}</em>`;
+  const aria = won ? t('map.aria.won', { city: name, country, n: count(n) }) : t('map.aria.soon', { city: name, country });
+  return { label, aria };
+}
+
 function buildPin(city, i) {
   const n = city.projects.length, won = n > 0;
   const icon = won ? (n === 1 ? xIcon : `<b>${n}</b>`) : '<b aria-hidden="true">+</b>';
-  const label = won
-    ? `<strong>${city.name}</strong><small>${plural(n, 'proyecto', 'proyectos')}</small>`
-    : `<strong>${city.name}</strong><em class="badge">¿Tu negocio aquí?</em>`;
-  const aria = won
-    ? `${city.name}, ${city.country}: ${plural(n, 'proyecto', 'proyectos')}. Ver proyectos`
-    : `${city.name}, ${city.country}: por conquistar. ¿Tu negocio aquí?`;
+  const { label, aria } = pinText(city);
   return `<button type="button" class="pin ${won ? 'pin--won' : 'pin--soon'}" data-city="${city.id}" style="--i:${i}" aria-label="${aria}" aria-haspopup="dialog">
     <span class="pin__dot">${icon}</span><span class="pin__label">${label}</span></button>`;
 }
 
 function buildMap(routeD) {
   const countries = COUNTRIES.map((c) => `<path class="map-country" data-name="${c.name}" pathLength="1" d="${c.d}"/>`).join('');
-  const labelsC = COUNTRIES.map((c) => `<span class="map__label map__label--country" data-lonlat="${(COUNTRY_LABEL_AT[c.name] || []).join(',')}" data-xy="${c.c.join(',')}">${c.name}</span>`).join('');
-  const labelsX = CONTEXT_LABELS.map(([t, lon, lat]) => `<span class="map__label map__label--ctx" data-lonlat="${lon},${lat}">${t}</span>`).join('');
-  return `<svg class="map__svg" viewBox="0 0 ${VIEWBOX.width} ${VIEWBOX.height}" role="img" aria-label="Mapa del Mar Báltico con la costa sur de Finlandia, Estonia, Letonia, Lituania y Polonia, y las ciudades donde he diseñado webs">
+  const labelsC = COUNTRIES.map((c) => `<span class="map__label map__label--country" data-lonlat="${(COUNTRY_LABEL_AT[c.name] || []).join(',')}" data-xy="${c.c.join(',')}" data-es="${c.name}">${geo(c.name)}</span>`).join('');
+  const labelsX = CONTEXT_LABELS.map(([tx, lon, lat]) => `<span class="map__label map__label--ctx" data-lonlat="${lon},${lat}" data-es="${tx}">${geo(tx)}</span>`).join('');
+  return `<svg class="map__svg" viewBox="0 0 ${VIEWBOX.width} ${VIEWBOX.height}" role="img" aria-label="${t('map.svg')}">
       <defs><mask id="route-reveal" maskUnits="userSpaceOnUse" x="${BOUNDS.x0}" y="${BOUNDS.y0}" width="${BOUNDS.x1 - BOUNDS.x0}" height="${BOUNDS.y1 - BOUNDS.y0}">
         <path class="route-mask" pathLength="1" d="${routeD}"/></mask></defs>
       <path class="map-neigh" pathLength="1" d="${NEIGHBORS}"/>
@@ -59,7 +65,7 @@ function buildMap(routeD) {
       <path class="route-active" pathLength="1" d="${routeD}"/>
     </svg>
     ${labelsC}${labelsX}
-    <span class="map__label map__label--sea" data-lonlat="${SEA_LABEL.join(',')}">Mar Báltico</span>
+    <span class="map__label map__label--sea" data-lonlat="${SEA_LABEL.join(',')}" data-sea>${t('map.sea')}</span>
     ${CITIES.map(buildPin).join('')}`;
 }
 
@@ -176,6 +182,14 @@ export function initRouteMap(root) {
       setProgress(clamp((vh - top) / (vh * 0.85)));
     });
   }
+
+  /* Cambio de idioma: solo se cambian los textos (pins y etiquetas); el mapa, la ruta y las animaciones no se tocan */
+  onLang(() => {
+    pins.forEach((el, i) => { const { label, aria } = pinText(CITIES[i]); el.querySelector('.pin__label').innerHTML = label; el.setAttribute('aria-label', aria); });
+    map.querySelectorAll('.map__label[data-es]').forEach((el) => { el.textContent = geo(el.dataset.es); });
+    const sea = map.querySelector('[data-sea]'); if (sea) sea.textContent = t('map.sea');
+    svg.setAttribute('aria-label', t('map.svg'));
+  });
 
   layout();
   new ResizeObserver(layout).observe(map);

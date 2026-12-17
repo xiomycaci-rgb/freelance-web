@@ -37,3 +37,10 @@ En `CITIES` de `src/data/projects.js`, dentro de `projects` de la ciudad: `id, n
 
 ## Mapa: proyectos publicados
 En `src/data/projects.js` cada proyecto tiene `publicado: true/false`. Solo los `true` aparecen en el mapa, en los contadores y en las ventanas; una ciudad sin proyectos publicados sale como «Por conquistar». Helsinki (Mamás Empanadas) está en `false`: cámbialo a `true` cuando subas su vídeo y el pin pasa a «Conquistado».
+
+## Idiomas (ES / EN)
+Selector `ES | EN` en el header. Empieza en español y recuerda la elección en `localStorage` (`xm-lang`).
+- Textos de la web: `src/data/translations.js` (claves `data-i18n`, `data-i18n-html`, `data-i18n-attr` en `index.html`).
+- Proyectos: `category_en` y `description_en` (y `name_en`, `country_en` en las ciudades) en `src/data/projects.js`; si falta el inglés se usa el español.
+- WhatsApp: mensaje prellenado en español o inglés según el idioma activo (`wa.message` y `CONTACT.message_en`).
+- Lógica: `src/i18n.js`.
